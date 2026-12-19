@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI 비만도 · 기초대사량(BMR) · 일일 권장 칼로리 계산기 | 대한비만학회 기준 - 월급계산소</title>
+<meta name="description" content="키·몸무게·나이·성별·활동량을 넣으면 대한비만학회 아시아-태평양 기준 BMI 비만도 판정, 표준체중·정상 체중 범위, Mifflin-St Jeor 기초대사량(BMR), 다이어트·유지·증량 일일 권장 칼로리를 바로 계산합니다. 회원가입 없이 무료로 쓰세요.">
+<meta name="keywords" content="BMI 계산기, 비만도 계산기, 체질량지수, 기초대사량 계산기, BMR 계산, Mifflin-St Jeor, 일일 권장 칼로리, 다이어트 칼로리, 표준체중 계산, 대한비만학회 BMI 기준">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="월급계산소">
+<meta name="theme-color" content="#0B1F3C">
+<meta name="google-site-verification" content="9w7fdeEX5BOHy14ID-tTnZoWRGRGPS3gpdZw4wtWePw" />
+<meta name="naver-site-verification" content="4e15077f542f3d86842eb50218cfe09e1f49e78f" />
+<link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/bmi">
+
+<!-- Open Graph / 트위터 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="BMI 비만도 · 기초대사량 · 권장 칼로리 계산기 — 대한비만학회 기준">
+<meta property="og:description" content="키·몸무게만 넣으면 BMI 판정과 표준체중, 기초대사량(BMR), 다이어트·유지·증량 일일 칼로리를 즉시 계산.">
+<meta property="og:url" content="https://wolgeup-calc.asdf524.workers.dev/bmi">
+<meta property="og:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급계산소 BMI 비만도·기초대사량 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMI 비만도 · 기초대사량 · 권장 칼로리 계산기 — 대한비만학회 기준">
+<meta name="twitter:description" content="키·몸무게만 넣으면 BMI 판정과 표준체중, 기초대사량(BMR), 다이어트·유지·증량 일일 칼로리를 즉시 계산.">
+<meta name="twitter:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script src="./bmi.js" defer></script>
+<script src="./nav.js" defer></script>
+
+<!-- 구조화 데이터: 웹앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "월급계산소 BMI 비만도·기초대사량·권장 칼로리 계산기",
+  "url": "https://wolgeup-calc.asdf524.workers.dev/bmi",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "키·몸무게·나이·성별·활동량으로 대한비만학회 기준 BMI 판정, 표준체중, Mifflin-St Jeor 기초대사량(BMR), 일일 권장 칼로리를 계산하는 무료 웹 도구.",
+  "featureList": [
+    "대한비만학회 BMI 6단계 판정",
+    "표준체중·비만도·정상 체중 범위",
+    "Mifflin-St Jeor 기초대사량(BMR)",
+    "활동량별 일일 유지 칼로리(TDEE)",
+    "다이어트·유지·증량 권장 칼로리"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "월급계산소",
+    "url": "https://wolgeup-calc.asdf524.workers.dev/"
+  }
+}
+</script>
+
+<!-- 구조화 데이터: FAQ (아래 자주 묻는 질문과 같은 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "BMI 비만도는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMI(체질량지수) = 체중(kg) ÷ 신장(m)의 제곱입니다. 예를 들어 키 170cm·몸무게 65kg이면 65 ÷ 1.7² = 65 ÷ 2.89 = 22.5로 정상 범위입니다. 키는 cm가 아니라 m로 바꿔서 계산해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대한비만학회 BMI 판정 기준은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대한비만학회 「비만 진료지침 2022」는 WHO 아시아-태평양 기준에 따라 저체중 18.5 미만, 정상 18.5~22.9, 비만전단계(과체중) 23~24.9, 1단계 비만 25~29.9, 2단계 비만 30~34.9, 3단계 비만(고도비만) 35 이상으로 구분합니다. 같은 BMI라도 허리둘레(남자 90cm·여자 85cm 이상)에 따라 건강 위험도가 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표준체중과 비만도는 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "표준체중은 변형 Broca 공식으로 (신장cm − 100) × 0.9입니다. 키 170cm이면 63.0kg이 표준체중입니다. 비만도(%)는 현재 체중 ÷ 표준체중 × 100으로 계산해 65kg이면 103.2%입니다. 이 계산기와 함께 정상 체중 범위(BMI 18.5~22.9에 해당하는 체중)도 보여 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기초대사량(BMR)은 어떤 공식으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mifflin-St Jeor 공식을 사용합니다. 남성은 10 × 체중kg + 6.25 × 신장cm − 5 × 나이 + 5, 여성은 같은 식에서 마지막 5 대신 −161을 더합니다. 예를 들어 170cm·65kg·30세 남성이면 1,568kcal입니다. 기초대사량은 아무것도 하지 않아도 하루에 쓰는 최소 열량입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일일 권장 칼로리는 어떻게 정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기초대사량에 활동량 계수(거의 운동 안 함 1.2 / 가벼운 활동 1.375 / 보통 1.55 / 활동적 1.725 / 매우 활동적 1.9)를 곱해 하루 유지 칼로리를 구합니다. 다이어트는 유지 칼로리에서 500kcal를 빼고, 증량은 300kcal를 더한 값을 참고치로 보여 드려요. 체중 감량은 하루 1,200kcal 이하로 지나치게 줄이지 말고 전문가와 상의하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BMI와 기초대사량 결과가 실제와 다를 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMI는 근육량과 체지방 분포를 구분하지 못하므로 근육이 많은 사람은 비만으로 나올 수 있고, 임신·수유부, 성장기 청소년, 질환이 있는 분은 성인 기준과 다릅니다. 기초대사량도 개인차가 있어 참고용으로만 쓰고, 식단·운동 계획은 의사·영양사 등 전문가와 상의하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="월급계산소 홈">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#16309C"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgMark)"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">월급계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="월급계산소 계산기">
+      <div class="nav-group" role="group" aria-label="급여·세무 계산기">
+        <span class="nav-group-label">급여·세무</span>
+        <a href="./">연봉</a>
+        <a href="./freelancer">3.3%</a>
+        <a href="./severance">퇴직금</a>
+        <a href="./gift-tax">증여세</a>
+        <a href="./allowance">주휴수당</a>
+        <a href="./vat">부가세</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="금융·부동산 계산기">
+        <span class="nav-group-label">금융·부동산</span>
+        <a href="./loan">대출</a>
+        <a href="./savings">예적금</a>
+        <a href="./cheongyak">청약</a>
+        <a href="./pyeong">평수</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="생활·건강 계산기">
+        <span class="nav-group-label">생활·건강</span>
+        <a href="./text-counter">글자수</a>
+        <a href="./bmi" class="is-active" aria-current="page">BMI</a>
+        <a href="./dday">디데이</a>
+        <a href="./percent">퍼센트</a>
+        <a href="./parental-leave">육아휴직</a>
+      </div>
+    </nav>
+    <span class="header-pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2026년 최신 기준
+    </span>
+  </div>
+</header>
+
+<main>
+<!-- ── 히어로 ───────────────────────────────────────────── -->
+<section class="hero container">
+  <span class="eyebrow">대한비만학회 2022 기준 · Mifflin-St Jeor</span>
+  <h1>BMI 비만도 · 기초대사량 · 권장 칼로리 계산기</h1>
+  <p class="hero-sub">키·몸무게·나이·활동량을 넣으면 <strong>BMI 비만도 판정</strong>, 표준체중과 정상 체중 범위, <strong>기초대사량(BMR)</strong>, 다이어트·유지·증량 <strong>일일 권장 칼로리</strong>를 바로 계산해 드려요.</p>
+  <ul class="hero-chips" aria-label="이 계산기의 특징">
+    <li>회원가입 없음</li>
+    <li>입력값 서버 전송 없음</li>
+    <li>BMI 즉시 판정</li>
+    <li>BMR · 권장 칼로리</li>
+  </ul>
+</section>
+
+<section class="container tool" aria-label="BMI 비만도 계산">
+  <div class="tool-grid">
+
+    <!-- ── 입력 카드 ─────────────────────────────────────── -->
+    <form class="card input-card" id="bmForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="field">
+        <span class="field-label">성별</span>
+        <div class="segmented" id="bmGender" role="group" aria-label="성별 선택">
+          <button type="button" data-gender="male" class="is-active" aria-pressed="true">남성</button>
+          <button type="button" data-gender="female" aria-pressed="false">여성</button>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="bmHeight">키</label>
+          <div class="input-inline">
+            <input id="bmHeight" name="height" type="text" inputmode="decimal" value="170" aria-label="키(cm)">
+            <span>cm</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="bmWeight">몸무게</label>
+          <div class="input-inline">
+            <input id="bmWeight" name="weight" type="text" inputmode="decimal" value="65" aria-label="몸무게(kg)">
+            <span>kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-grid field-grid--stack-sm">
+        <div class="field">
+          <label class="field-label" for="bmAge">나이</label>
+          <div class="input-inline">
+            <input id="bmAge" name="age" type="text" inputmode="numeric" value="30" aria-label="나이(세)">
+            <span>세</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="bmActivity">활동량</label>
+          <select id="bmActivity" name="activity">
+            <option value="sedentary">거의 없음 (좌식)</option>
+            <option value="light" selected>가벼운 활동 (주 1~3회)</option>
+            <option value="moderate">보통 활동 (주 3~5회)</option>
+            <option value="active">활동적 (주 6~7회)</option>
+            <option value="very">매우 활동적 (매일)</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="bmActivityHint">활동량 계수 ×1.375 · 유지 2,155 kcal</p>
+      <p class="hint">기초대사량은 Mifflin-St Jeor 공식(성인 기준)으로 계산해요. <span id="bmAgeHint">남성: 10W + 6.25H − 5A + 5</span></p>
+    </form>
+
+    <!-- ── 결과 카드 ─────────────────────────────────────── -->
+    <div class="result-card" aria-label="BMI 비만도 · 기초대사량 계산 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label">BMI (체질량지수)</span>
+        <span class="result-pill" id="bmPill">정상</span>
+      </div>
+      <p class="result-number"><span id="bmBig" aria-live="polite">22.5</span><small>kg/m²</small></p>
+
+      <dl class="result-quick">
+        <div><dt>판정</dt><dd id="bmCategory">정상</dd></div>
+        <div><dt>표준체중</dt><dd id="bmStandard">63.0kg</dd></div>
+        <div><dt>비만도</dt><dd id="bmPercent">103.2%</dd></div>
+      </dl>
+
+      <div class="bk-summary">
+        <div><span>기초대사량 (BMR)</span><strong id="bmBmr">1,568 kcal</strong></div>
+        <div><span>일일 유지 칼로리 (TDEE)</span><strong id="bmTdee">2,155 kcal</strong></div>
+      </div>
+
+      <h2 class="bk-title">계산 내역</h2>
+      <ul class="breakdown" id="bmBreakdownList" aria-label="BMI · 기초대사량 계산 내역"></ul>
+      <p class="result-note">정상 체중 범위 (BMI 18.5 ~ 22.9): <strong id="bmHealthy">53.5 ~ 66.2kg</strong></p>
+      <p class="result-note" id="bmCategoryNote">정상 체중 범위예요 · BMI 22.5 (18.5 ~ 22.9)</p>
+      <p class="result-note" id="bmWarn"></p>
+      <div class="result-actions">
+        <button type="button" id="bmCopyBtn" class="btn btn-light">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          결과 복사
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 기준표 ───────────────────────────────────────────── -->
+<section class="container section" id="tables">
+  <div class="two-col">
+    <div class="card section-card">
+      <h2>대한비만학회 BMI 판정 기준</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">판정</th><th scope="col">BMI (kg/m²)</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>저체중</strong></td><td>18.5 미만</td><td>체중 부족</td></tr>
+            <tr><td><strong>정상</strong></td><td>18.5 ~ 22.9</td><td>정상 체중</td></tr>
+            <tr><td><strong>비만전단계</strong></td><td>23 ~ 24.9</td><td>과체중 · 위험체중</td></tr>
+            <tr><td><strong>1단계 비만</strong></td><td>25 ~ 29.9</td><td>비만</td></tr>
+            <tr><td><strong>2단계 비만</strong></td><td>30 ~ 34.9</td><td>비만</td></tr>
+            <tr><td><strong>3단계 비만</strong></td><td>35 이상</td><td>고도비만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">대한비만학회 「비만 진료지침 2022」 · WHO 아시아-태평양 기준 · 복부비만은 허리둘레 남자 90cm·여자 85cm 이상</p>
+    </div>
+
+    <div class="card section-card">
+      <h2>활동량 계수 · 권장 칼로리 기준</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">활동량</th><th scope="col">계수</th><th scope="col">예시</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>거의 없음</strong></td><td>× 1.2</td><td>좌식 생활, 운동 없음</td></tr>
+            <tr><td><strong>가벼운 활동</strong></td><td>× 1.375</td><td>주 1~3회 가벼운 운동</td></tr>
+            <tr><td><strong>보통 활동</strong></td><td>× 1.55</td><td>주 3~5회 운동</td></tr>
+            <tr><td><strong>활동적</strong></td><td>× 1.725</td><td>주 6~7회 운동</td></tr>
+            <tr><td><strong>매우 활동적</strong></td><td>× 1.9</td><td>매일 강한 운동·육체노동</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">일일 유지 칼로리 = BMR × 활동량 계수 · 다이어트 −500 kcal · 증량 +300 kcal · 1,200 kcal 이하 무리한 감량은 주의하세요</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="basis">
+  <div class="card section-card">
+    <h2>계산 기준과 출처</h2>
+    <ul class="basis-list">
+      <li><strong>BMI</strong> — 체중(kg) ÷ 신장(m)². 소수 첫째 자리로 반올림해 판정합니다.</li>
+      <li><strong>판정 기준</strong> — 대한비만학회 「비만 진료지침 2022」(WHO 아시아-태평양 기준): 저체중 18.5 미만, 정상 18.5~22.9, 비만전단계(과체중) 23~24.9, 1단계 비만 25~29.9, 2단계 비만 30~34.9, 3단계 비만(고도비만) 35 이상.</li>
+      <li><strong>표준체중</strong> — 변형 Broca 공식 (신장cm − 100) × 0.9. 비만도(%) = 현재 체중 ÷ 표준체중 × 100.</li>
+      <li><strong>기초대사량(BMR)</strong> — Mifflin-St Jeor: 남성 10 × 체중kg + 6.25 × 신장cm − 5 × 나이 + 5, 여성은 같은 식에서 −161. 성인 기준 공식입니다.</li>
+      <li><strong>일일 권장 칼로리</strong> — 유지 = BMR × 활동량 계수(1.2 ~ 1.9), 다이어트 = 유지 − 500 kcal, 증량 = 유지 + 300 kcal. 개인차가 크므로 참고용입니다.</li>
+      <li><strong>주의</strong> — 임신·수유부, 성장기 소아청소년, 근육량이 많은 사람, 질환이 있는 분은 결과가 달라질 수 있습니다. 식단·운동·치료는 의사·영양사 등 전문가와 상의하세요.</li>
+      <li><strong>기준 확인일</strong> — 2026-12-20.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 자주 묻는 질문 ─────────────────────────────────────── -->
+<section class="container section" id="faq">
+  <div class="card section-card">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>BMI 비만도는 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>BMI(체질량지수) = 체중(kg) ÷ 신장(m)의 제곱입니다. 예를 들어 키 170cm·몸무게 65kg이면 65 ÷ 1.7² = 65 ÷ 2.89 = 22.5로 정상 범위입니다. 키는 cm가 아니라 m로 바꿔서 계산해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>대한비만학회 BMI 판정 기준은 어떻게 되나요?</summary>
+        <div class="faq-a"><p>대한비만학회 「비만 진료지침 2022」는 WHO 아시아-태평양 기준에 따라 저체중 18.5 미만, 정상 18.5~22.9, 비만전단계(과체중) 23~24.9, 1단계 비만 25~29.9, 2단계 비만 30~34.9, 3단계 비만(고도비만) 35 이상으로 구분합니다. 같은 BMI라도 허리둘레(남자 90cm·여자 85cm 이상)에 따라 건강 위험도가 달라집니다.</p></div>
+      </details>
+      <details>
+        <summary>표준체중과 비만도는 어떻게 구하나요?</summary>
+        <div class="faq-a"><p>표준체중은 변형 Broca 공식으로 (신장cm − 100) × 0.9입니다. 키 170cm이면 63.0kg이 표준체중입니다. 비만도(%)는 현재 체중 ÷ 표준체중 × 100으로 계산해 65kg이면 103.2%입니다. 이 계산기와 함께 정상 체중 범위(BMI 18.5~22.9에 해당하는 체중)도 보여 드립니다.</p></div>
+      </details>
+      <details>
+        <summary>기초대사량(BMR)은 어떤 공식으로 계산하나요?</summary>
+        <div class="faq-a"><p>Mifflin-St Jeor 공식을 사용합니다. 남성은 10 × 체중kg + 6.25 × 신장cm − 5 × 나이 + 5, 여성은 같은 식에서 마지막 5 대신 −161을 더합니다. 예를 들어 170cm·65kg·30세 남성이면 1,568kcal입니다. 기초대사량은 아무것도 하지 않아도 하루에 쓰는 최소 열량입니다.</p></div>
+      </details>
+      <details>
+        <summary>일일 권장 칼로리는 어떻게 정하나요?</summary>
+        <div class="faq-a"><p>기초대사량에 활동량 계수(거의 운동 안 함 1.2 / 가벼운 활동 1.375 / 보통 1.55 / 활동적 1.725 / 매우 활동적 1.9)를 곱해 하루 유지 칼로리를 구합니다. 다이어트는 유지 칼로리에서 500kcal를 빼고, 증량은 300kcal를 더한 값을 참고치로 보여 드려요. 체중 감량은 하루 1,200kcal 이하로 지나치게 줄이지 말고 전문가와 상의하세요.</p></div>
+      </details>
+      <details>
+        <summary>BMI와 기초대사량 결과가 실제와 다를 수 있나요?</summary>
+        <div class="faq-a"><p>BMI는 근육량과 체지방 분포를 구분하지 못하므로 근육이 많은 사람은 비만으로 나올 수 있고, 임신·수유부, 성장기 청소년, 질환이 있는 분은 성인 기준과 다릅니다. 기초대사량도 개인차가 있어 참고용으로만 쓰고, 식단·운동 계획은 의사·영양사 등 전문가와 상의하세요.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 광고 자리: 본문 아래 — 쿠팡 파트너스 다이나믹 배너 -->
+  <aside class="ad-slot ad-slot--leaderboard" data-ad-slot="leaderboard" aria-label="광고 영역">
+    <div class="coupang-banner">
+      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069387&template=carousel&trackingCode=AF7334563&subId=&width=680&height=140&tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+    <p class="partner-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark logo-mark--sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#16309C"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>월급계산소</span>
+    </div>
+    <nav class="footer-nav" aria-label="계산기 바로가기">
+      <a href="./">연봉 실수령액 계산기</a>
+      <a href="./freelancer">프리랜서 3.3% 계산기</a>
+      <a href="./severance">퇴직금·실업급여 계산기</a>
+      <a href="./gift-tax">증여세 계산기</a>
+      <a href="./allowance">주휴·연차수당 계산기</a>
+      <a href="./vat">부가가치세 계산기</a>
+      <a href="./loan">대출 이자 계산기</a>
+      <a href="./savings">예금·적금 이자 계산기</a>
+      <a href="./cheongyak">주택청약 가점 계산기</a>
+      <a href="./pyeong">평수·면적 환산 계산기</a>
+      <a href="./text-counter">글자수 세기 계산기</a>
+      <a href="./bmi">BMI·기초대사량 계산기</a>
+      <a href="./dday">디데이·만 나이 계산기</a>
+      <a href="./percent">퍼센트·할인율 계산기</a>
+      <a href="./parental-leave">육아휴직 급여 계산기</a>
+    </nav>
+    <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
+    <p class="copyright">© 2026 월급계산소 · 입력한 값은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+    <p class="partner-notice partner-notice--footer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평수 계산기 · 평 ↔ 제곱미터(㎡) 면적 환산 | 아파트 평형 계산 - 월급계산소</title>
+<meta name="description" content="평을 제곱미터(㎡)로, 제곱미터를 평으로 즉시 바꾸는 양방향 평수 계산기입니다. 1평 = 3.305785㎡ 기준, 59·74·84·101·114㎡ 등 아파트 전용면적 빠른 환산표와 가로×세로 길이로 면적·평수 계산까지 무료로 제공합니다.">
+<meta name="keywords" content="평수 계산기, 평 계산기, 제곱미터 평, ㎡ 평수, 아파트 평수 계산, 84㎡ 몇평, 평형 계산기, 면적 계산기, 가로 세로 평수, 평 환산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="월급계산소">
+<meta name="theme-color" content="#0B1F3C">
+<meta name="google-site-verification" content="9w7fdeEX5BOHy14ID-tTnZoWRGRGPS3gpdZw4wtWePw" />
+<meta name="naver-site-verification" content="4e15077f542f3d86842eb50218cfe09e1f49e78f" />
+<link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/pyeong">
+
+<!-- Open Graph / 트위터 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="평수 ↔ 제곱미터(㎡) 면적 환산 계산기 — 아파트 평형·가로×세로">
+<meta property="og:description" content="1평 = 3.305785㎡ 기준으로 평과 ㎡를 양방향 즉시 환산하고, 아파트 면적표와 가로×세로 면적까지 계산.">
+<meta property="og:url" content="https://wolgeup-calc.asdf524.workers.dev/pyeong">
+<meta property="og:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급계산소 평수·제곱미터 환산 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="평수 ↔ 제곱미터(㎡) 면적 환산 계산기 — 아파트 평형·가로×세로">
+<meta name="twitter:description" content="1평 = 3.305785㎡ 기준으로 평과 ㎡를 양방향 즉시 환산하고, 아파트 면적표와 가로×세로 면적까지 계산.">
+<meta name="twitter:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script src="./pyeong.js" defer></script>
+<script src="./nav.js" defer></script>
+
+<!-- 구조화 데이터: 웹앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "월급계산소 평수·제곱미터(㎡) 면적 환산 계산기",
+  "url": "https://wolgeup-calc.asdf524.workers.dev/pyeong",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "평과 제곱미터를 양방향으로 환산하고 아파트 전용면적 표, 가로×세로 면적·평수를 계산하는 무료 웹 도구.",
+  "featureList": [
+    "평 → 제곱미터(㎡) 즉시 환산",
+    "제곱미터(㎡) → 평 즉시 환산",
+    "아파트 대표 면적 빠른 표 (59·74·84·101·114㎡)",
+    "가로×세로 길이로 면적·평수 계산",
+    "m·cm 단위 선택"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "월급계산소",
+    "url": "https://wolgeup-calc.asdf524.workers.dev/"
+  }
+}
+</script>
+
+<!-- 구조화 데이터: FAQ (아래 자주 묻는 질문과 같은 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1평은 몇 제곱미터(㎡)인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1평은 정확히 400/121㎡로 약 3.305785㎡입니다. 반대로 1㎡는 121/400평, 즉 정확히 0.3025평입니다. 그래서 25평은 25 × 3.305785 = 82.64㎡, 84㎡는 84 × 0.3025 = 25.41평입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아파트 84㎡는 몇 평인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "84㎡는 25.41평입니다(전용면적 기준). 흔히 말하는 「34평형」은 공급면적 약 112㎡(전용 약 84㎡, 전용률 75% 가정)를 가리키는 경우가 많아요. 계약서·등기부등본에는 전용면적과 공급면적이 따로 적혀 있으니 표시된 면적이 어느 것인지 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전용면적과 공급면적은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전용면적은 현관문 안쪽 실제 우리 집으로 쓰는 면적이고, 공급면적은 전용면적에 엘리베이터·계단·복도 같은 주거공용면적을 더한 면적입니다. 분양·매매에서 흔히 부르는 평형은 공급면적을 기준으로 하고, 전용률은 보통 70~75% 정도입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평을 제곱미터로 빠르게 계산하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "평 × 3.305785를 하면 됩니다. 어림할 때는 평 × 3.3, 제곱미터 × 0.3025(어림 0.3)로 계산하면 빠릅니다. 예를 들어 30평은 약 99.17㎡, 100㎡는 약 30.25평입니다. 정확한 값은 이 계산기에 숫자를 넣어 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가로 × 세로로 면적과 평수는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직사각형이면 가로 × 세로 = 면적(㎡)이고, 여기에 0.3025를 곱하면 평수가 됩니다. 예를 들어 5m × 4m = 20㎡ = 6.05평입니다. 가로·세로를 cm로 입력하면 100으로 나눠 m로 바꿔 계산합니다. 모양이 직사각형이 아니면 삼각형·원 등 도형 공식이나 실측이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산한 평수가 등기부등본이나 계약서 면적과 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 입력한 숫자를 1평 = 3.305785㎡ 기준으로 환산해 소수 둘째 자리로 반올림합니다. 실제 아파트 면적은 벽체 두께, 측정 기준, 전용·공급면적 구분에 따라 등기부등본과 차이가 날 수 있으니 계약·대출·세금 계산은 등기부등본이나 건축물대장의 면적을 기준으로 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="월급계산소 홈">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#16309C"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgMark)"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">월급계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="월급계산소 계산기">
+      <div class="nav-group" role="group" aria-label="급여·세무 계산기">
+        <span class="nav-group-label">급여·세무</span>
+        <a href="./">연봉</a>
+        <a href="./freelancer">3.3%</a>
+        <a href="./severance">퇴직금</a>
+        <a href="./gift-tax">증여세</a>
+        <a href="./allowance">주휴수당</a>
+        <a href="./vat">부가세</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="금융·부동산 계산기">
+        <span class="nav-group-label">금융·부동산</span>
+        <a href="./loan">대출</a>
+        <a href="./savings">예적금</a>
+        <a href="./cheongyak">청약</a>
+        <a href="./pyeong" class="is-active" aria-current="page">평수</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="생활·건강 계산기">
+        <span class="nav-group-label">생활·건강</span>
+        <a href="./text-counter">글자수</a>
+        <a href="./bmi">BMI</a>
+        <a href="./dday">디데이</a>
+        <a href="./percent">퍼센트</a>
+        <a href="./parental-leave">육아휴직</a>
+      </div>
+    </nav>
+    <span class="header-pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2026년 최신 기준
+    </span>
+  </div>
+</header>
+
+<main>
+<!-- ── 히어로 ───────────────────────────────────────────── -->
+<section class="hero container">
+  <span class="eyebrow">1평 = 3.305785㎡ · 아파트 평형 · 가로×세로</span>
+  <h1>평수 ↔ 제곱미터(㎡) 면적 환산 계산기</h1>
+  <p class="hero-sub"><strong>평</strong>을 <strong>제곱미터(㎡)</strong>로, <strong>제곱미터</strong>를 <strong>평</strong>으로 즉시 바꿔 드려요. 아파트 59·74·84·101·114㎡ 빠른 환산표와 <strong>가로×세로</strong> 길이로 면적·평수 계산도 함께 제공합니다.</p>
+  <ul class="hero-chips" aria-label="이 계산기의 특징">
+    <li>회원가입 없음</li>
+    <li>입력값 서버 전송 없음</li>
+    <li>평 ↔ ㎡ 양방향</li>
+    <li>가로×세로 면적</li>
+  </ul>
+</section>
+
+<section class="container tool" aria-label="평수 · 제곱미터 환산 계산">
+  <div class="tool-grid">
+
+    <!-- ── 입력 카드 ─────────────────────────────────────── -->
+    <form class="card input-card" id="pyForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="field">
+        <label class="field-label" for="pyPyeong">평 <small>입력하면 ㎡로 즉시 환산</small></label>
+        <div class="input-inline">
+          <input id="pyPyeong" name="pyeong" type="text" inputmode="decimal" value="25" aria-label="평">
+          <span>평</span>
+        </div>
+        <div class="chips" id="pyPyeongChips" role="group" aria-label="평 빠른 선택">
+          <button type="button" data-p="10">10평</button>
+          <button type="button" data-p="20">20평</button>
+          <button type="button" data-p="25" class="is-active" aria-pressed="true">25평</button>
+          <button type="button" data-p="30">30평</button>
+          <button type="button" data-p="34">34평</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="pySqm">제곱미터 (㎡) <small>입력하면 평으로 즉시 환산</small></label>
+        <div class="input-inline">
+          <input id="pySqm" name="sqm" type="text" inputmode="decimal" value="82.64" aria-label="제곱미터">
+          <span>㎡</span>
+        </div>
+        <div class="chips" id="pySqmChips" role="group" aria-label="제곱미터 빠른 선택">
+          <button type="button" data-m2="59">59㎡</button>
+          <button type="button" data-m2="74">74㎡</button>
+          <button type="button" data-m2="84">84㎡</button>
+          <button type="button" data-m2="101">101㎡</button>
+          <button type="button" data-m2="114">114㎡</button>
+        </div>
+        <p class="hint">한쪽에 입력하면 다른 쪽이 즉시 바뀌어요 · 1평 = 3.305785㎡ · 1㎡ = 0.3025평</p>
+      </div>
+
+      <h3 class="form-section-title">가로 × 세로로 면적 계산</h3>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="pyWidth">가로</label>
+          <div class="input-inline">
+            <input id="pyWidth" name="width" type="text" inputmode="decimal" value="5" aria-label="가로 길이">
+            <span id="pyWidthUnit">m</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="pyHeight">세로</label>
+          <div class="input-inline">
+            <input id="pyHeight" name="height" type="text" inputmode="decimal" value="4" aria-label="세로 길이">
+            <span id="pyHeightUnit">m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="pyUnit">길이 단위</label>
+        <select id="pyUnit" name="unit">
+          <option value="m" selected>미터 (m)</option>
+          <option value="cm">센티미터 (cm)</option>
+        </select>
+        <p class="hint" id="pyRectHint">5m × 4m = 20㎡ · 6.05평</p>
+      </div>
+    </form>
+
+    <!-- ── 결과 카드 ─────────────────────────────────────── -->
+    <div class="result-card" aria-label="평수 · 제곱미터 환산 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label" id="pyResLabel">평 → 제곱미터(㎡)</span>
+        <span class="result-pill" id="pyPill">1평 = 3.305785㎡</span>
+      </div>
+      <p class="result-number"><span id="pyBig" aria-live="polite">82.64</span><small id="pyBigUnit">㎡</small></p>
+
+      <dl class="result-quick">
+        <div><dt id="pyQ1Label">평</dt><dd id="pyQ1">25평</dd></div>
+        <div><dt id="pyQ2Label">제곱미터(㎡)</dt><dd id="pyQ2">82.64㎡</dd></div>
+        <div><dt id="pyQ3Label">가로×세로 면적</dt><dd id="pyQ3">6.05평</dd></div>
+      </dl>
+
+      <div class="bk-summary">
+        <div><span id="pySum1Label">가로×세로 면적</span><strong id="pySum1">20㎡</strong></div>
+        <div><span id="pySum2Label">평수</span><strong id="pySum2">6.05평</strong></div>
+      </div>
+
+      <h2 class="bk-title">환산 내역</h2>
+      <ul class="breakdown" id="pyBreakdownList" aria-label="평수 · 면적 환산 내역"></ul>
+      <div class="result-actions">
+        <button type="button" id="pyCopyBtn" class="btn btn-light">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          결과 복사
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 기준표 ───────────────────────────────────────────── -->
+<section class="container section" id="tables">
+  <div class="two-col">
+    <div class="card section-card">
+      <h2>자주 쓰는 ㎡ → 평 환산표</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">면적 (㎡)</th><th scope="col">평수</th><th scope="col">계산식</th></tr>
+          </thead>
+          <tbody id="pySqmTableBody"></tbody>
+        </table>
+      </div>
+      <p class="foot-note">평수 = ㎡ × 0.3025 (소수 둘째 자리 반올림) · 아파트 전용면적 기준 · 84㎡ = 25.41평(흔히 34평형, 공급 약 112㎡)</p>
+    </div>
+
+    <div class="card section-card">
+      <h2>자주 쓰는 평 → ㎡ 환산표</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">평수</th><th scope="col">제곱미터(㎡)</th><th scope="col">계산식</th></tr>
+          </thead>
+          <tbody id="pyPyeongTableBody"></tbody>
+        </table>
+      </div>
+      <p class="foot-note">제곱미터 = 평 × 3.305785 (소수 둘째 자리 반올림) · 1평 = 400/121㎡ ≈ 3.305785㎡</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="basis">
+  <div class="card section-card">
+    <h2>계산 기준과 출처</h2>
+    <ul class="basis-list">
+      <li><strong>1평</strong> — 6자 × 6자 = (6 × 10/33m)² = 400/121㎡ ≈ 3.305785㎡. 1㎡ = 121/400평 = 0.3025평(정확).</li>
+      <li><strong>평 → ㎡</strong> — 평 × 3.305785123…. <strong>㎡ → 평</strong> — ㎡ × 0.3025.</li>
+      <li><strong>전용면적·공급면적</strong> — 전용면적은 현관 안쪽 실제 주거 면적, 공급면적은 전용면적 + 주거공용면적입니다. 분양·매매에서 부르는 평형은 주로 공급면적 기준이며 전용률은 보통 70~75%입니다.</li>
+      <li><strong>가로 × 세로</strong> — 직사각형 면적(㎡) = 가로(m) × 세로(m), 평수 = 면적 × 0.3025. cm로 입력하면 100으로 나눠 m로 환산합니다.</li>
+      <li><strong>표시</strong> — 결과는 소수 둘째 자리까지 반올림합니다. 실제 계약·등기 면적은 등기부등본·건축물대장 면적을 확인하세요.</li>
+      <li><strong>기준 확인일</strong> — 2026-12-20.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 자주 묻는 질문 ─────────────────────────────────────── -->
+<section class="container section" id="faq">
+  <div class="card section-card">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>1평은 몇 제곱미터(㎡)인가요?</summary>
+        <div class="faq-a"><p>1평은 정확히 400/121㎡로 약 3.305785㎡입니다. 반대로 1㎡는 121/400평, 즉 정확히 0.3025평입니다. 그래서 25평은 25 × 3.305785 = 82.64㎡, 84㎡는 84 × 0.3025 = 25.41평입니다.</p></div>
+      </details>
+      <details>
+        <summary>아파트 84㎡는 몇 평인가요?</summary>
+        <div class="faq-a"><p>84㎡는 25.41평입니다(전용면적 기준). 흔히 말하는 「34평형」은 공급면적 약 112㎡(전용 약 84㎡, 전용률 75% 가정)를 가리키는 경우가 많아요. 계약서·등기부등본에는 전용면적과 공급면적이 따로 적혀 있으니 표시된 면적이 어느 것인지 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>전용면적과 공급면적은 무엇이 다른가요?</summary>
+        <div class="faq-a"><p>전용면적은 현관문 안쪽 실제 우리 집으로 쓰는 면적이고, 공급면적은 전용면적에 엘리베이터·계단·복도 같은 주거공용면적을 더한 면적입니다. 분양·매매에서 흔히 부르는 평형은 공급면적을 기준으로 하고, 전용률은 보통 70~75% 정도입니다.</p></div>
+      </details>
+      <details>
+        <summary>평을 제곱미터로 빠르게 계산하려면 어떻게 하나요?</summary>
+        <div class="faq-a"><p>평 × 3.305785를 하면 됩니다. 어림할 때는 평 × 3.3, 제곱미터 × 0.3025(어림 0.3)로 계산하면 빠릅니다. 예를 들어 30평은 약 99.17㎡, 100㎡는 약 30.25평입니다. 정확한 값은 이 계산기에 숫자를 넣어 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>가로 × 세로로 면적과 평수는 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>직사각형이면 가로 × 세로 = 면적(㎡)이고, 여기에 0.3025를 곱하면 평수가 됩니다. 예를 들어 5m × 4m = 20㎡ = 6.05평입니다. 가로·세로를 cm로 입력하면 100으로 나눠 m로 바꿔 계산합니다. 모양이 직사각형이 아니면 삼각형·원 등 도형 공식이나 실측이 필요합니다.</p></div>
+      </details>
+      <details>
+        <summary>계산한 평수가 등기부등본이나 계약서 면적과 다른 이유는 무엇인가요?</summary>
+        <div class="faq-a"><p>이 계산기는 입력한 숫자를 1평 = 3.305785㎡ 기준으로 환산해 소수 둘째 자리로 반올림합니다. 실제 아파트 면적은 벽체 두께, 측정 기준, 전용·공급면적 구분에 따라 등기부등본과 차이가 날 수 있으니 계약·대출·세금 계산은 등기부등본이나 건축물대장의 면적을 기준으로 확인하세요.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 광고 자리: 본문 아래 — 쿠팡 파트너스 다이나믹 배너 -->
+  <aside class="ad-slot ad-slot--leaderboard" data-ad-slot="leaderboard" aria-label="광고 영역">
+    <div class="coupang-banner">
+      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069387&template=carousel&trackingCode=AF7334563&subId=&width=680&height=140&tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+    <p class="partner-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark logo-mark--sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#16309C"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>월급계산소</span>
+    </div>
+    <nav class="footer-nav" aria-label="계산기 바로가기">
+      <a href="./">연봉 실수령액 계산기</a>
+      <a href="./freelancer">프리랜서 3.3% 계산기</a>
+      <a href="./severance">퇴직금·실업급여 계산기</a>
+      <a href="./gift-tax">증여세 계산기</a>
+      <a href="./allowance">주휴·연차수당 계산기</a>
+      <a href="./vat">부가가치세 계산기</a>
+      <a href="./loan">대출 이자 계산기</a>
+      <a href="./savings">예금·적금 이자 계산기</a>
+      <a href="./cheongyak">주택청약 가점 계산기</a>
+      <a href="./pyeong">평수·면적 환산 계산기</a>
+      <a href="./text-counter">글자수 세기 계산기</a>
+      <a href="./bmi">BMI·기초대사량 계산기</a>
+      <a href="./dday">디데이·만 나이 계산기</a>
+      <a href="./percent">퍼센트·할인율 계산기</a>
+      <a href="./parental-leave">육아휴직 급여 계산기</a>
+    </nav>
+    <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
+    <p class="copyright">© 2026 월급계산소 · 입력한 값은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+    <p class="partner-notice partner-notice--footer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -874,10 +874,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
    5종 계산기 포털 확장 — 공용 상단 네비게이션 · 추가 계산기 요소
    ═════════════════════════════════════════════════════════════════ */
 
-/* ── 상단 네비게이션 (10종 · 2그룹) ───────────────────── */
-.site-nav { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.nav-group { display: flex; align-items: center; gap: 3px; min-width: 0; }
+/* ── 상단 네비게이션 (15종 · 3그룹 컴팩트) ───────────────── */
+.site-nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.nav-group { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .nav-group-label {
+  display: none; /* 데스크톱은 15개 칩이 한 줄에 들어가도록 그룹 라벨을 숨기고 구분선으로 나눔 */
   padding: 0 4px 0 2px;
   font-size: 10.5px;
   font-weight: 800;
@@ -885,15 +886,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   color: var(--muted-2);
   white-space: nowrap;
 }
-.nav-divider { flex: none; width: 1px; height: 18px; margin: 0 3px; background: var(--line); }
+.nav-divider { flex: none; width: 1px; height: 18px; margin: 0 2px; background: var(--line); }
 .site-nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 10px;
+  padding: 6px 8px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: #43526A;
   text-decoration: none;
   white-space: nowrap;
@@ -1017,9 +1019,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   }
   .site-nav::-webkit-scrollbar { display: none; }
   .nav-group { flex: none; gap: 4px; }
-  .nav-group-label { padding: 0 2px 0 0; font-size: 10px; }
+  .nav-group-label { display: inline; padding: 0 2px 0 0; font-size: 10px; }
   .nav-divider { margin: 0 2px; }
-  .site-nav a { flex: none; padding: 7px 10px; font-size: 12.5px; scroll-snap-align: center; }
+  .site-nav a { flex: none; padding: 7px 10px; font-size: 12.5px; letter-spacing: -0.01em; scroll-snap-align: center; }
   .footer-nav { gap: 6px 12px; font-size: 12px; }
   .result-card--alt { margin-top: 14px; }
   .result-number.is-compact { font-size: clamp(24px, 7.4vw, 36px); }
@@ -1033,6 +1035,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
 .field-label-row .field-label { flex: 1; min-width: 0; }
 .field-label-row .unit-tag { margin-left: 0; flex: none; }
+
+/* ── 11~15호 추가 요소 ─────────────────────────────────── */
+[hidden] { display: none !important; }
+#bmWarn:empty { display: none; }
+.stepper.is-disabled { opacity: .45; }
+.stepper.is-disabled button { cursor: not-allowed; }
+.stepper button:disabled { cursor: not-allowed; }
 
 /* ── 6~10호 추가 요소 ─────────────────────────────────── */
 .input-inline .unit-select {
