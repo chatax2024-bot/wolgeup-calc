@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 · 바이트(Byte) 계산기 | 공백 포함·제외·UTF-8·EUC-KR - 월급계산소</title>
+<meta name="description" content="글을 붙여넣으면 공백 포함·제외 글자수, UTF-8·EUC-KR(한글 2바이트) 바이트, 단어·줄·문장 수, 원고지(200자) 매수를 실시간으로 계산합니다. 공백 정리·줄바꿈 제거·원클릭 복사 기능까지 무료로 쓰세요.">
+<meta name="keywords" content="글자수 세기, 글자수 계산기, 바이트 계산기, UTF-8 바이트, EUC-KR 바이트, 한글 2바이트, 공백 포함 글자수, 공백 제외 글자수, 원고지 매수, 자기소개서 글자수, 단어 수 세기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="월급계산소">
+<meta name="theme-color" content="#0B1F3C">
+<meta name="google-site-verification" content="9w7fdeEX5BOHy14ID-tTnZoWRGRGPS3gpdZw4wtWePw" />
+<meta name="naver-site-verification" content="4e15077f542f3d86842eb50218cfe09e1f49e78f" />
+<link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/text-counter">
+
+<!-- Open Graph / 트위터 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="글자수 세기 · 바이트 계산기 — 공백 포함·제외·UTF-8·EUC-KR">
+<meta property="og:description" content="자기소개서·블로그·SNS 글을 붙여넣으면 글자수, 바이트, 단어·문장 수, 원고지 매수를 즉시 계산.">
+<meta property="og:url" content="https://wolgeup-calc.asdf524.workers.dev/text-counter">
+<meta property="og:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급계산소 글자수 세기·바이트 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수 세기 · 바이트 계산기 — 공백 포함·제외·UTF-8·EUC-KR">
+<meta name="twitter:description" content="자기소개서·블로그·SNS 글을 붙여넣으면 글자수, 바이트, 단어·문장 수, 원고지 매수를 즉시 계산.">
+<meta name="twitter:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script src="./text-counter.js" defer></script>
+<script src="./nav.js" defer></script>
+
+<!-- 구조화 데이터: 웹앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "월급계산소 글자수 세기·바이트 계산기",
+  "url": "https://wolgeup-calc.asdf524.workers.dev/text-counter",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "텍스트를 붙여넣으면 공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어·줄·문장 수, 원고지(200자) 매수를 실시간으로 계산하고 공백 정리·줄바꿈 제거·복사를 지원하는 무료 웹 도구.",
+  "featureList": [
+    "공백 포함·제외 글자수 실시간 계산",
+    "UTF-8 바이트 계산",
+    "EUC-KR(한글 2바이트) 바이트 계산",
+    "단어·줄·문장 수 계산",
+    "200자 원고지 매수 환산",
+    "공백 정리·줄바꿈 제거·원클릭 복사"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "월급계산소",
+    "url": "https://wolgeup-calc.asdf524.workers.dev/"
+  }
+}
+</script>
+
+<!-- 구조화 데이터: FAQ (아래 자주 묻는 질문과 같은 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "공백 포함 글자수와 공백 제외 글자수는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공백 포함 글자수는 스페이스·줄바꿈·탭을 모두 포함한 글자 수이고, 공백 제외 글자수는 모든 공백을 뺀 글자 수입니다. 자기소개서·이력서 입력칸은 보통 공백 포함 기준으로 글자 수를 제한하므로 두 숫자를 함께 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "UTF-8과 EUC-KR 바이트는 왜 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UTF-8은 한글을 3바이트로, EUC-KR은 한글을 2바이트로 계산합니다. 영문·숫자·공백은 둘 다 1바이트입니다. 예를 들어 \"가나다\"는 UTF-8 9바이트, EUC-KR 6바이트입니다. 요즘 웹·앱은 UTF-8을 쓰는 곳이 많지만, 일부 기관 양식은 EUC-KR 2바이트 기준을 요구합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원고지 매수는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "200자 원고지 1매 기준으로 공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 예를 들어 250자면 1.25매, 2매이고 1,250자면 6.25매, 7매입니다. 방송 원고나 자소서 분량을 가늠할 때 써 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이모지는 글자수와 바이트로 어떻게 세나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "글자수는 유니코드 문자(코드 포인트) 기준으로 이모지 1개를 1글자로 셉니다. UTF-8 바이트는 4바이트입니다. EUC-KR에는 이모지가 없어 참고로 2바이트로 계산합니다. 실제 저장 결과는 쓰는 서비스의 인코딩에 따라 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단어 수와 문장 수는 어떤 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단어 수는 공백(스페이스·줄바꿈·탭)으로 구분한 토큰 수입니다. 문장 수는 마침표(.), 물음표(?), 느낌표(!)와 한자권 문장부호로 나눈 뒤 내용이 있는 문장만 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공백 정리와 줄바꿈 제거는 원본 글을 지우나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요, 입력창의 글을 바꾸는 기능입니다. 필요할 때만 누르고 복사하기 전에 내용을 확인하세요. 잘못 눌렀다면 입력창에서 Ctrl+Z(휴대폰은 길게 눌러 실행취소)로 되돌릴 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="월급계산소 홈">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#16309C"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgMark)"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">월급계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="월급계산소 계산기">
+      <div class="nav-group" role="group" aria-label="급여·세무 계산기">
+        <span class="nav-group-label">급여·세무</span>
+        <a href="./">연봉</a>
+        <a href="./freelancer">3.3%</a>
+        <a href="./severance">퇴직금</a>
+        <a href="./gift-tax">증여세</a>
+        <a href="./allowance">주휴수당</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="금융·생활 계산기">
+        <span class="nav-group-label">금융·생활</span>
+        <a href="./loan">대출</a>
+        <a href="./savings">예적금</a>
+        <a href="./vat">부가세</a>
+        <a href="./cheongyak">청약</a>
+        <a href="./text-counter" class="is-active" aria-current="page">글자수</a>
+      </div>
+    </nav>
+    <span class="header-pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2026년 최신 기준
+    </span>
+  </div>
+</header>
+
+<main>
+<!-- ── 히어로 ───────────────────────────────────────────── -->
+<section class="hero container">
+  <span class="eyebrow">자기소개서 · 블로그 · 인스타 · 스레드 · 문자</span>
+  <h1>글자수 세기 · 바이트(Byte) 계산기</h1>
+  <p class="hero-sub">글을 붙여넣으면 <strong>공백 포함·제외 글자수</strong>, <strong>UTF-8 / EUC-KR 바이트</strong>, 단어·줄·문장 수, 원고지 매수를 실시간으로 세어 드려요. 공백 정리와 원클릭 복사도 가능해요.</p>
+  <ul class="hero-chips" aria-label="이 계산기의 특징">
+    <li>회원가입 없음</li>
+    <li>입력한 글 서버 전송 없음</li>
+    <li>실시간 계산</li>
+    <li>공백 정리 · 줄바꿈 제거</li>
+  </ul>
+</section>
+
+<section class="container tool" aria-label="글자수 세기">
+  <div class="tool-grid">
+
+    <!-- ── 입력 카드 ─────────────────────────────────────── -->
+    <form class="card input-card" id="tcForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="field">
+        <label class="field-label" for="tcInput">텍스트 입력 <small>붙여넣으면 실시간 계산</small></label>
+        <textarea id="tcInput" name="text" spellcheck="false" placeholder="여기에 글을 입력하거나 붙여넣으세요">월급계산소 글자수 세기 계산기입니다.
+자기소개서, 블로그, 인스타그램, 스레드 글을 붙여넣어 보세요! 공백 포함·제외 글자수와 UTF-8·EUC-KR 바이트를 바로 계산합니다.</textarea>
+      </div>
+      <div class="chips tc-actions" role="group" aria-label="편집 도구">
+        <button type="button" id="tcTidy">공백 정리</button>
+        <button type="button" id="tcNewline">줄바꿈 제거</button>
+        <button type="button" id="tcCopy">복사</button>
+        <button type="button" id="tcClear">지우기</button>
+      </div>
+      <p class="hint">공백 정리는 연속된 공백과 빈 줄을 다듬고, 줄바꿈 제거는 줄바꿈을 공백으로 바꿔요.</p>
+    </form>
+
+    <!-- ── 결과 카드 ─────────────────────────────────────── -->
+    <div class="result-card" aria-label="글자수 · 바이트 계산 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label">공백 포함 글자수</span>
+        <span class="result-pill" id="tcPill">byte (UTF-8)</span>
+      </div>
+      <p class="result-number"><span id="tcChars" aria-live="polite">0</span><small>자</small></p>
+
+      <dl class="result-quick">
+        <div><dt>공백 제외</dt><dd id="tcCharsNoSpace">0자</dd></div>
+        <div><dt>단어 수</dt><dd id="tcWords">0개</dd></div>
+        <div><dt>줄 수</dt><dd id="tcLines">0줄</dd></div>
+      </dl>
+
+      <div class="bk-summary">
+        <div><span>UTF-8 바이트</span><strong id="tcUtf8">0 byte</strong></div>
+        <div><span>EUC-KR 바이트</span><strong id="tcEucKr">0 byte</strong></div>
+        <div><span>원고지 (200자)</span><strong id="tcManuscript">0매</strong></div>
+        <div><span>문장 수</span><strong id="tcSentences">0개</strong></div>
+      </div>
+
+      <h2 class="bk-title">계산 내역</h2>
+      <ul class="breakdown" id="tcBreakdownList" aria-label="글자수·바이트 계산 내역"></ul>
+      <p class="result-note" id="tcManuscriptExact">0매 (200자 기준)</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 바이트 · 원고지 기준 ──────────────────────────────── -->
+<section class="container section" id="tables">
+  <div class="two-col">
+    <div class="card section-card">
+      <h2>문자 종류별 바이트(Byte) 기준</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">문자</th><th scope="col">UTF-8</th><th scope="col">EUC-KR</th><th scope="col">예시</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>한글</strong></td><td>3 byte</td><td>2 byte</td><td>가, 나, 한글</td></tr>
+            <tr><td><strong>영문·숫자</strong></td><td>1 byte</td><td>1 byte</td><td>a, Z, 0~9</td></tr>
+            <tr><td><strong>공백·줄바꿈</strong></td><td>1 byte</td><td>1 byte</td><td>스페이스, Enter</td></tr>
+            <tr><td><strong>한자·전각기호</strong></td><td>3 byte</td><td>2 byte</td><td>漢, 「」</td></tr>
+            <tr><td><strong>이모지</strong></td><td>4 byte</td><td>2 byte (참고)</td><td>😀</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">UTF-8은 TextEncoder 기준 · EUC-KR에 없는 문자(이모지 등)는 참고로 2바이트로 계산 · 실제 저장소 인코딩에 따라 달라질 수 있음</p>
+    </div>
+
+    <div class="card section-card">
+      <h2>200자 원고지 · 글자수 빠른 환산</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">공백 포함 글자수</th><th scope="col">원고지 매수</th><th scope="col">공백 제외 예시</th><th scope="col">원고지 매수</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>200자</td><td><strong>1매</strong></td><td>170자</td><td>1매</td></tr>
+            <tr><td>500자</td><td><strong>3매</strong></td><td>425자</td><td>3매</td></tr>
+            <tr><td>1,000자</td><td><strong>5매</strong></td><td>850자</td><td>5매</td></tr>
+            <tr><td>1,500자</td><td><strong>8매</strong></td><td>1,275자</td><td>7매</td></tr>
+            <tr><td>2,000자</td><td><strong>10매</strong></td><td>1,700자</td><td>9매</td></tr>
+            <tr><td>3,000자</td><td><strong>15매</strong></td><td>2,550자</td><td>13매</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">원고지 매수 = 공백 포함 글자수 ÷ 200 (올림) · 공백 제외 예시는 공백 15% 가정</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="basis">
+  <div class="card section-card">
+    <h2>계산 기준과 출처</h2>
+    <ul class="basis-list">
+      <li><strong>글자수</strong> — 유니코드 문자(코드 포인트) 기준으로 셉니다. 공백 포함은 스페이스·줄바꿈·탭을 포함한 모든 문자 수, 공백 제외는 모든 공백 문자를 뺀 수입니다.</li>
+      <li><strong>단어·줄·문장</strong> — 단어는 공백으로 구분한 토큰 수, 줄은 줄바꿈으로 나눈 줄 수(빈 입력은 0줄), 문장은 마침표·물음표·느낌표(., !, ?, 。, ！, ？)로 구분되는 비어 있지 않은 문장 수입니다.</li>
+      <li><strong>UTF-8 바이트</strong> — 브라우저의 TextEncoder(UTF-8) 기준. 한글 3바이트, 영문·숫자·공백 1바이트, 이모지 4바이트입니다.</li>
+      <li><strong>EUC-KR 바이트</strong> — 한글·한자·전각기호 2바이트, 영문·숫자·공백·기호 1바이트. EUC-KR에 없는 이모지 등은 참고로 2바이트로 계산합니다.</li>
+      <li><strong>원고지 환산</strong> — 200자 원고지 1매 기준 = 공백 포함 글자수 ÷ 200 (올림). 300자 원고지·400자 원고지는 매수를 따로 확인하세요.</li>
+      <li><strong>기준 확인일</strong> — 2026-12-20.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 자주 묻는 질문 ─────────────────────────────────────── -->
+<section class="container section" id="faq">
+  <div class="card section-card">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>공백 포함 글자수와 공백 제외 글자수는 어떻게 다른가요?</summary>
+        <div class="faq-a"><p>공백 포함 글자수는 스페이스·줄바꿈·탭을 모두 포함한 글자 수이고, 공백 제외 글자수는 모든 공백을 뺀 글자 수입니다. 자기소개서·이력서 입력칸은 보통 공백 포함 기준으로 글자 수를 제한하므로 두 숫자를 함께 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>UTF-8과 EUC-KR 바이트는 왜 다른가요?</summary>
+        <div class="faq-a"><p>UTF-8은 한글을 3바이트로, EUC-KR은 한글을 2바이트로 계산합니다. 영문·숫자·공백은 둘 다 1바이트입니다. 예를 들어 "가나다"는 UTF-8 9바이트, EUC-KR 6바이트입니다. 요즘 웹·앱은 UTF-8을 쓰는 곳이 많지만, 일부 기관 양식은 EUC-KR 2바이트 기준을 요구합니다.</p></div>
+      </details>
+      <details>
+        <summary>원고지 매수는 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>200자 원고지 1매 기준으로 공백 포함 글자수를 200으로 나눈 뒤 올림합니다. 예를 들어 250자면 1.25매, 2매이고 1,250자면 6.25매, 7매입니다. 방송 원고나 자소서 분량을 가늠할 때 써 보세요.</p></div>
+      </details>
+      <details>
+        <summary>이모지는 글자수와 바이트로 어떻게 세나요?</summary>
+        <div class="faq-a"><p>글자수는 유니코드 문자(코드 포인트) 기준으로 이모지 1개를 1글자로 셉니다. UTF-8 바이트는 4바이트입니다. EUC-KR에는 이모지가 없어 참고로 2바이트로 계산합니다. 실제 저장 결과는 쓰는 서비스의 인코딩에 따라 달라질 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>단어 수와 문장 수는 어떤 기준인가요?</summary>
+        <div class="faq-a"><p>단어 수는 공백(스페이스·줄바꿈·탭)으로 구분한 토큰 수입니다. 문장 수는 마침표(.), 물음표(?), 느낌표(!)와 한자권 문장부호로 나눈 뒤 내용이 있는 문장만 셉니다.</p></div>
+      </details>
+      <details>
+        <summary>공백 정리와 줄바꿈 제거는 원본 글을 지우나요?</summary>
+        <div class="faq-a"><p>아니요, 입력창의 글을 바꾸는 기능입니다. 필요할 때만 누르고 복사하기 전에 내용을 확인하세요. 잘못 눌렀다면 입력창에서 Ctrl+Z(휴대폰은 길게 눌러 실행취소)로 되돌릴 수 있습니다.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 광고 자리: 본문 아래 — 쿠팡 파트너스 다이나믹 배너 -->
+  <aside class="ad-slot ad-slot--leaderboard" data-ad-slot="leaderboard" aria-label="광고 영역">
+    <div class="coupang-banner">
+      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069387&template=carousel&trackingCode=AF7334563&subId=&width=680&height=140&tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+    <p class="partner-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark logo-mark--sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#16309C"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>월급계산소</span>
+    </div>
+    <nav class="footer-nav" aria-label="계산기 바로가기">
+      <a href="./">연봉 실수령액 계산기</a>
+      <a href="./freelancer">프리랜서 3.3% 계산기</a>
+      <a href="./severance">퇴직금·실업급여 계산기</a>
+      <a href="./gift-tax">증여세 계산기</a>
+      <a href="./allowance">주휴·연차수당 계산기</a>
+      <a href="./loan">대출 이자 계산기</a>
+      <a href="./savings">예금·적금 이자 계산기</a>
+      <a href="./vat">부가가치세 계산기</a>
+      <a href="./cheongyak">주택청약 가점 계산기</a>
+      <a href="./text-counter">글자수 세기 계산기</a>
+    </nav>
+    <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
+    <p class="copyright">© 2026 월급계산소 · 입력한 금액은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+    <p class="partner-notice partner-notice--footer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

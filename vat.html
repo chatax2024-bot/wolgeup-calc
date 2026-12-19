@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가가치세 10% 계산기 | 공급가액·부가세·합계금액 역산 - 월급계산소</title>
+<meta name="description" content="공급가액을 넣으면 부가가치세 10%와 합계금액(공급대가)을, 부가세 포함 합계금액을 넣으면 공급가액과 부가세를 역산합니다. 세금계산서 발행, 카드매출, 부가세 신고 참고용 간편 계산기.">
+<meta name="keywords" content="부가가치세 계산기, 부가세 계산기, VAT 계산기, 공급가액 계산, 부가세 역산, 공급대가, 부가세 10%, 세금계산서 계산, 카드매출 부가세, 부가세 포함">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="월급계산소">
+<meta name="theme-color" content="#0B1F3C">
+<meta name="google-site-verification" content="9w7fdeEX5BOHy14ID-tTnZoWRGRGPS3gpdZw4wtWePw" />
+<meta name="naver-site-verification" content="4e15077f542f3d86842eb50218cfe09e1f49e78f" />
+<link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/vat">
+
+<!-- Open Graph / 트위터 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부가가치세(VAT) 10% 간편 계산기 — 공급가액·합계 역산">
+<meta property="og:description" content="공급가액 → 부가세·합계, 합계금액 → 공급가액·부가세 역산까지. 세금계산서·카드매출 참고용 10% 계산기.">
+<meta property="og:url" content="https://wolgeup-calc.asdf524.workers.dev/vat">
+<meta property="og:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급계산소 부가가치세 10% 간편 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부가가치세(VAT) 10% 간편 계산기 — 공급가액·합계 역산">
+<meta name="twitter:description" content="공급가액 → 부가세·합계, 합계금액 → 공급가액·부가세 역산까지. 세금계산서·카드매출 참고용 10% 계산기.">
+<meta name="twitter:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script src="./vat.js" defer></script>
+<script src="./nav.js" defer></script>
+
+<!-- 구조화 데이터: 웹앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "월급계산소 부가가치세 10% 간편 계산기",
+  "url": "https://wolgeup-calc.asdf524.workers.dev/vat",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "공급가액에서 부가가치세 10%와 합계금액을 계산하거나, 부가세 포함 합계금액에서 공급가액과 부가세를 역산하는 무료 웹 계산기. 세금계산서·카드매출·부가세 신고 참고용.",
+  "featureList": [
+    "공급가액 → 부가세·합계금액 계산",
+    "합계금액(부가세 포함) → 공급가액·부가세 역산",
+    "공급가액별 부가세·합계 빠른 표",
+    "10% 세율 기준"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "월급계산소",
+    "url": "https://wolgeup-calc.asdf524.workers.dev/"
+  }
+}
+</script>
+
+<!-- 구조화 데이터: FAQ (아래 자주 묻는 질문과 같은 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "부가가치세 10%는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공급가액에 10%를 곱하면 부가가치세이고, 공급가액에 부가가치세를 더하면 합계금액(공급대가)입니다. 예를 들어 공급가액이 1,000,000원이면 부가세는 100,000원, 합계금액은 1,100,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "합계금액(부가세 포함)에서 공급가액과 부가세를 역산하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "합계금액을 1.1로 나누면 공급가액, 합계금액에서 공급가액을 빼면 부가세입니다. 예를 들어 합계금액이 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다. 부가세 포함 1,000,000원이면 공급가액 909,091원, 부가세 90,909원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세금계산서와 카드매출전표는 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세금계산서는 공급가액과 부가가치세를 따로 적어 발행하므로 공급가액을 넣고 부가세를 더하는 계산을 씁니다. 카드매출전표·영수증은 부가세가 포함된 금액으로 표시되므로 합계금액에서 역산하는 계산을 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자도 이 계산기를 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "참고용으로만 써 주세요. 간이과세자는 업종별 부가가치율을 적용해 세금을 계산하므로 일반과세자 10%와 금액이 다릅니다. 이 계산기는 일반과세자의 세금계산서·카드매출 기준 10% 계산기입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 품목에도 부가세가 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 부가가치세법상 면세로 정한 미가공 식료품, 의료·교육 용역 등은 부가가치세를 매기지 않습니다. 면세 사업자가 별도로 매입세액을 공제받지 못하는 경우도 있으니 사업 형태에 따라 세무 전문가에게 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1원 차이가 나는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 원 단위로 반올림합니다. 합계금액에서 역산할 때 공급가액을 반올림하고 부가세를 합계금액 − 공급가액으로 계산해 합이 정확히 맞도록 했습니다. 실제 신고·세금계산서 금액은 거래처와 합의한 공급가액·세액을 기준으로 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="월급계산소 홈">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#16309C"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgMark)"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">월급계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="월급계산소 계산기">
+      <div class="nav-group" role="group" aria-label="급여·세무 계산기">
+        <span class="nav-group-label">급여·세무</span>
+        <a href="./">연봉</a>
+        <a href="./freelancer">3.3%</a>
+        <a href="./severance">퇴직금</a>
+        <a href="./gift-tax">증여세</a>
+        <a href="./allowance">주휴수당</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="금융·생활 계산기">
+        <span class="nav-group-label">금융·생활</span>
+        <a href="./loan">대출</a>
+        <a href="./savings">예적금</a>
+        <a href="./vat" class="is-active" aria-current="page">부가세</a>
+        <a href="./cheongyak">청약</a>
+        <a href="./text-counter">글자수</a>
+      </div>
+    </nav>
+    <span class="header-pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2026년 최신 기준
+    </span>
+  </div>
+</header>
+
+<main>
+<!-- ── 히어로 ───────────────────────────────────────────── -->
+<section class="hero container">
+  <span class="eyebrow">부가가치세법 제30조 · 세율 10%</span>
+  <h1>부가가치세(VAT) 10% 간편 계산기</h1>
+  <p class="hero-sub"><strong>공급가액</strong>을 넣으면 부가세와 합계금액을, <strong>합계금액</strong>을 넣으면 공급가액과 부가세를 바로 계산해 드려요. 카드매출·세금계산서 발행·부가세 신고 참고용으로 쓰세요.</p>
+  <ul class="hero-chips" aria-label="이 계산기의 특징">
+    <li>회원가입 없음</li>
+    <li>입력값 서버 전송 없음</li>
+    <li>공급가액 → 부가세</li>
+    <li>합계금액 → 역산</li>
+  </ul>
+</section>
+
+<section class="container tool" aria-label="부가가치세 계산">
+  <div class="tool-grid">
+
+    <!-- ── 입력 카드 ─────────────────────────────────────── -->
+    <form class="card input-card" id="vtForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="field">
+        <span class="field-label">계산 방향</span>
+        <div class="segmented" id="vtMode" role="group" aria-label="계산 방향 선택">
+          <button type="button" data-mode="add" class="is-active" aria-pressed="true">공급가액 → 부가세</button>
+          <button type="button" data-mode="reverse" aria-pressed="false">합계금액 → 역산</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="vtAmount" id="vtAmountLabel">공급가액 (부가세 별도)</label>
+        <div class="amount-box">
+          <input id="vtAmount" name="amount" type="text" inputmode="numeric" value="1,000,000" aria-describedby="vtAmountHint" spellcheck="false">
+          <span class="amount-suffix">원</span>
+        </div>
+        <p class="hint" id="vtAmountHint">세금계산서의 공급가액을 넣으면 부가세와 합계를 계산해요</p>
+        <div class="chips" id="vtAmountChips" role="group" aria-label="금액 빠른 선택">
+          <button type="button" data-amount="100000">10만</button>
+          <button type="button" data-amount="500000">50만</button>
+          <button type="button" data-amount="1000000" class="is-active" aria-pressed="true">100만</button>
+          <button type="button" data-amount="5000000">500만</button>
+          <button type="button" data-amount="10000000">1,000만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">세율</span>
+        <div class="input-inline" aria-label="부가가치세율 10% 고정">
+          <input type="text" value="10" readonly aria-readonly="true" tabindex="-1" style="text-align:left">
+          <span>%</span>
+        </div>
+        <p class="hint" id="vtRatePill">공급가액 → 부가세 더하기</p>
+      </div>
+    </form>
+
+    <!-- ── 결과 카드 ─────────────────────────────────────── -->
+    <div class="result-card" aria-label="부가가치세 계산 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label" id="vtResLabel">합계금액 (공급대가 · 부가세 포함)</span>
+        <span class="result-pill" id="vtPill">부가세 10%</span>
+      </div>
+      <p class="result-number"><span id="vtBig" aria-live="polite">1,100,000</span><small>원</small></p>
+
+      <dl class="result-quick">
+        <div><dt>공급가액</dt><dd id="vtSupply">1,000,000원</dd></div>
+        <div><dt>부가세</dt><dd id="vtVat">100,000원</dd></div>
+        <div><dt>합계금액</dt><dd id="vtTotal">1,100,000원</dd></div>
+      </dl>
+
+      <div class="bk-summary">
+        <div><span>공급가액</span><strong id="vtSupply2">1,000,000원</strong></div>
+        <div><span>부가가치세율</span><strong>10%</strong></div>
+      </div>
+
+      <h2 class="bk-title">계산 내역</h2>
+      <ul class="breakdown" id="vtBreakdownList" aria-label="부가가치세 계산 내역"></ul>
+
+      <div class="result-actions">
+        <button type="button" id="vtCopyBtn" class="btn btn-light">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          결과 복사
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 공급가액별 부가세 빠른 표 ─────────────────────────── -->
+<section class="container section" id="table">
+  <div class="card section-card">
+    <h2>공급가액별 부가세 · 합계금액 빠른 표</h2>
+    <div class="table-wrap">
+      <table class="rates-table">
+        <thead>
+          <tr><th scope="col">공급가액</th><th scope="col">부가가치세 (10%)</th><th scope="col">합계금액 (공급대가)</th></tr>
+        </thead>
+        <tbody id="vtTableBody"></tbody>
+      </table>
+    </div>
+    <p class="foot-note">원 단위 반올림 · 일반과세자 10% 기준 · 간이과세자는 업종별 부가가치율을 적용하므로 금액이 다릅니다.</p>
+  </div>
+</section>
+
+<section class="container section" id="basis">
+  <div class="card section-card">
+    <h2>계산 기준과 출처</h2>
+    <ul class="basis-list">
+      <li><strong>세율</strong> — 부가가치세법 제30조: 부가가치세의 세율은 100분의 10입니다. 영세율(0%)·면세 대상은 별도 규정에 따릅니다.</li>
+      <li><strong>공급가액 → 부가세</strong> — 부가가치세 = 공급가액 × 10%, 합계금액(공급대가) = 공급가액 + 부가가치세.</li>
+      <li><strong>합계금액 → 역산</strong> — 공급가액 = 합계금액 ÷ 1.1 (원 단위 반올림), 부가가치세 = 합계금액 − 공급가액.</li>
+      <li><strong>세금계산서</strong> — 공급가액과 부가가치세를 구분해 적도록 되어 있어(부가가치세법 제32조), 공급가액을 기준으로 계산합니다. 카드매출전표·영수증은 부가세 포함 금액으로 표시됩니다.</li>
+      <li><strong>간이과세자</strong> — 업종별 부가가치율(소매업·음식점업 등)을 곱해 계산하므로 이 계산기의 10% 단순 계산과 다릅니다. 참고용으로만 사용하세요.</li>
+      <li><strong>기준 확인일</strong> — 2026-12-20. 실제 신고·발행 금액은 거래 명세와 세금계산서, 세무 전문가 확인이 필요합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 자주 묻는 질문 ─────────────────────────────────────── -->
+<section class="container section" id="faq">
+  <div class="card section-card">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>부가가치세 10%는 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>공급가액에 10%를 곱하면 부가가치세이고, 공급가액에 부가가치세를 더하면 합계금액(공급대가)입니다. 예를 들어 공급가액이 1,000,000원이면 부가세는 100,000원, 합계금액은 1,100,000원입니다.</p></div>
+      </details>
+      <details>
+        <summary>합계금액(부가세 포함)에서 공급가액과 부가세를 역산하려면 어떻게 하나요?</summary>
+        <div class="faq-a"><p>합계금액을 1.1로 나누면 공급가액, 합계금액에서 공급가액을 빼면 부가세입니다. 예를 들어 합계금액이 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다. 부가세 포함 1,000,000원이면 공급가액 909,091원, 부가세 90,909원입니다.</p></div>
+      </details>
+      <details>
+        <summary>세금계산서와 카드매출전표는 무엇이 다른가요?</summary>
+        <div class="faq-a"><p>세금계산서는 공급가액과 부가가치세를 따로 적어 발행하므로 공급가액을 넣고 부가세를 더하는 계산을 씁니다. 카드매출전표·영수증은 부가세가 포함된 금액으로 표시되므로 합계금액에서 역산하는 계산을 씁니다.</p></div>
+      </details>
+      <details>
+        <summary>간이과세자도 이 계산기를 써도 되나요?</summary>
+        <div class="faq-a"><p>참고용으로만 써 주세요. 간이과세자는 업종별 부가가치율을 적용해 세금을 계산하므로 일반과세자 10%와 금액이 다릅니다. 이 계산기는 일반과세자의 세금계산서·카드매출 기준 10% 계산기입니다.</p></div>
+      </details>
+      <details>
+        <summary>면세 품목에도 부가세가 붙나요?</summary>
+        <div class="faq-a"><p>아니요. 부가가치세법상 면세로 정한 미가공 식료품, 의료·교육 용역 등은 부가가치세를 매기지 않습니다. 면세 사업자가 별도로 매입세액을 공제받지 못하는 경우도 있으니 사업 형태에 따라 세무 전문가에게 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>1원 차이가 나는 이유는 무엇인가요?</summary>
+        <div class="faq-a"><p>이 계산기는 원 단위로 반올림합니다. 합계금액에서 역산할 때 공급가액을 반올림하고 부가세를 합계금액 − 공급가액으로 계산해 합이 정확히 맞도록 했습니다. 실제 신고·세금계산서 금액은 거래처와 합의한 공급가액·세액을 기준으로 확인하세요.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 광고 자리: 본문 아래 — 쿠팡 파트너스 다이나믹 배너 -->
+  <aside class="ad-slot ad-slot--leaderboard" data-ad-slot="leaderboard" aria-label="광고 영역">
+    <div class="coupang-banner">
+      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069387&template=carousel&trackingCode=AF7334563&subId=&width=680&height=140&tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+    <p class="partner-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark logo-mark--sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#16309C"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>월급계산소</span>
+    </div>
+    <nav class="footer-nav" aria-label="계산기 바로가기">
+      <a href="./">연봉 실수령액 계산기</a>
+      <a href="./freelancer">프리랜서 3.3% 계산기</a>
+      <a href="./severance">퇴직금·실업급여 계산기</a>
+      <a href="./gift-tax">증여세 계산기</a>
+      <a href="./allowance">주휴·연차수당 계산기</a>
+      <a href="./loan">대출 이자 계산기</a>
+      <a href="./savings">예금·적금 이자 계산기</a>
+      <a href="./vat">부가가치세 계산기</a>
+      <a href="./cheongyak">주택청약 가점 계산기</a>
+      <a href="./text-counter">글자수 세기 계산기</a>
+    </nav>
+    <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
+    <p class="copyright">© 2026 월급계산소 · 입력한 금액은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+    <p class="partner-notice partner-notice--footer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -874,15 +874,25 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
    5종 계산기 포털 확장 — 공용 상단 네비게이션 · 추가 계산기 요소
    ═════════════════════════════════════════════════════════════════ */
 
-/* ── 상단 네비게이션 ──────────────────────────────────── */
-.site-nav { display: flex; align-items: center; gap: 4px; }
+/* ── 상단 네비게이션 (10종 · 2그룹) ───────────────────── */
+.site-nav { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.nav-group { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.nav-group-label {
+  padding: 0 4px 0 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.nav-divider { flex: none; width: 1px; height: 18px; margin: 0 3px; background: var(--line); }
 .site-nav a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 12px;
+  padding: 7px 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #43526A;
   text-decoration: none;
@@ -895,7 +905,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   color: #fff;
   box-shadow: 0 6px 14px -8px rgba(22, 48, 156, .65);
 }
-.nav-short { display: none; }
 
 .footer-nav {
   display: flex;
@@ -982,7 +991,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 }
 
 /* ── 포털 반응형 ──────────────────────────────────────── */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .header-pill { display: none; }
   .header-inner {
     height: auto;
@@ -991,14 +1000,26 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
     flex-wrap: wrap;
     row-gap: 8px;
   }
-  .site-nav { order: 3; flex: 1 0 100%; }
+  .site-nav { order: 3; flex: 1 0 100%; width: 100%; max-width: 100%; }
 }
 
 @media (max-width: 640px) {
-  .nav-full { display: none; }
-  .nav-short { display: inline; }
-  .site-nav { gap: 4px; }
-  .site-nav a { flex: 1; padding: 7px 4px; font-size: 12.5px; }
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+    gap: 4px;
+    padding-bottom: 2px;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-group { flex: none; gap: 4px; }
+  .nav-group-label { padding: 0 2px 0 0; font-size: 10px; }
+  .nav-divider { margin: 0 2px; }
+  .site-nav a { flex: none; padding: 7px 10px; font-size: 12.5px; scroll-snap-align: center; }
   .footer-nav { gap: 6px 12px; font-size: 12px; }
   .result-card--alt { margin-top: 14px; }
   .result-number.is-compact { font-size: clamp(24px, 7.4vw, 36px); }
@@ -1012,3 +1033,82 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
 .field-label-row .field-label { flex: 1; min-width: 0; }
 .field-label-row .unit-tag { margin-left: 0; flex: none; }
+
+/* ── 6~10호 추가 요소 ─────────────────────────────────── */
+.input-inline .unit-select {
+  flex: none;
+  width: auto;
+  padding: 0 22px 0 4px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-position: right 4px center;
+  box-shadow: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #43526A;
+}
+.input-inline .unit-select:focus { border: 0; box-shadow: none; }
+
+.period-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; min-width: 0; }
+
+.field textarea {
+  width: 100%;
+  min-height: 230px;
+  resize: vertical;
+  padding: 14px;
+  border: 1.5px solid #D9E1EE;
+  border-radius: 13px;
+  background-color: #FBFCFE;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.field textarea:focus {
+  outline: none;
+  border-color: var(--brand-3);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 107, 255, .12);
+}
+.tc-actions { margin-top: 0; }
+
+.rates-table tbody tr.is-current { background: #EEF4FF; box-shadow: inset 3px 0 0 #2563EB; }
+
+/* ── 메인 전체 계산기 안내 ────────────────────────────── */
+.calc-dir-group { margin-top: 18px; }
+.calc-dir-group:first-of-type { margin-top: 0; }
+.calc-dir-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brand);
+}
+.calc-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.calc-dir-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #FBFCFE;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.calc-dir-grid a:hover { border-color: #B9CBFF; box-shadow: 0 10px 22px -16px rgba(22, 48, 156, .5); transform: translateY(-1px); }
+.calc-dir-grid strong { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+.calc-dir-grid span { font-size: 12px; line-height: 1.5; color: var(--muted); }

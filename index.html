@@ -9,6 +9,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="월급계산소">
 <meta name="theme-color" content="#0B1F3C">
+<meta name="google-site-verification" content="9w7fdeEX5BOHy14ID-tTnZoWRGRGPS3gpdZw4wtWePw" />
+<meta name="naver-site-verification" content="4e15077f542f3d86842eb50218cfe09e1f49e78f" />
 <link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/">
 
 <!-- Open Graph / 트위터 카드 -->
@@ -30,6 +32,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css">
 <script src="./app.js" defer></script>
+<script src="./nav.js" defer></script>
 
 <!-- 구조화 데이터: 웹앱 -->
 <script type="application/ld+json">
@@ -123,11 +126,23 @@
       <span class="brand-name">월급계산소</span>
     </a>
     <nav class="site-nav" aria-label="월급계산소 계산기">
-      <a href="./" class="is-active" aria-current="page"><span class="nav-full">연봉 실수령액</span><span class="nav-short">연봉</span></a>
-      <a href="./freelancer"><span class="nav-full">프리랜서 3.3%</span><span class="nav-short">3.3%</span></a>
-      <a href="./severance"><span class="nav-full">퇴직금·실업급여</span><span class="nav-short">퇴직금</span></a>
-      <a href="./gift-tax"><span class="nav-full">증여세</span><span class="nav-short">증여세</span></a>
-      <a href="./allowance"><span class="nav-full">주휴·연차수당</span><span class="nav-short">수당</span></a>
+      <div class="nav-group" role="group" aria-label="급여·세무 계산기">
+        <span class="nav-group-label">급여·세무</span>
+        <a href="./" class="is-active" aria-current="page">연봉</a>
+        <a href="./freelancer">3.3%</a>
+        <a href="./severance">퇴직금</a>
+        <a href="./gift-tax">증여세</a>
+        <a href="./allowance">주휴수당</a>
+      </div>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-group" role="group" aria-label="금융·생활 계산기">
+        <span class="nav-group-label">금융·생활</span>
+        <a href="./loan">대출</a>
+        <a href="./savings">예적금</a>
+        <a href="./vat">부가세</a>
+        <a href="./cheongyak">청약</a>
+        <a href="./text-counter">글자수</a>
+      </div>
     </nav>
     <span class="header-pill">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -336,6 +351,39 @@
   </div>
 </section>
 
+<!-- ── 전체 계산기 10종 안내 ─────────────────────────────── -->
+<section class="container section" id="calculators">
+  <div class="card section-card">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow eyebrow--dark">월급계산소 전체 계산기</span>
+        <h2>급여·세무부터 금융·생활까지 10종 계산기</h2>
+      </div>
+      <p class="section-note">필요한 계산기를 눌러 바로 이동하세요. 모든 계산기는 회원가입 없이 브라우저에서만 계산합니다.</p>
+    </div>
+    <div class="calc-dir-group">
+      <h3 class="calc-dir-title">급여·세무</h3>
+      <ul class="calc-dir-grid">
+        <li><a href="./"><strong>연봉 실수령액</strong><span>4대보험·소득세 떼고 월 실수령액</span></a></li>
+        <li><a href="./freelancer"><strong>프리랜서 3.3%</strong><span>3.3% 원천징수·종합소득세 환급</span></a></li>
+        <li><a href="./severance"><strong>퇴직금·실업급여</strong><span>평균임금·퇴직소득세·구직급여</span></a></li>
+        <li><a href="./gift-tax"><strong>증여세</strong><span>관계별 공제·혼인출산 1억·세율</span></a></li>
+        <li><a href="./allowance"><strong>시급·주휴·연차수당</strong><span>2026 최저임금 10,320원 기준</span></a></li>
+      </ul>
+    </div>
+    <div class="calc-dir-group">
+      <h3 class="calc-dir-title">금융·생활</h3>
+      <ul class="calc-dir-grid">
+        <li><a href="./loan"><strong>대출 이자</strong><span>원리금균등·원금균등·만기일시 비교</span></a></li>
+        <li><a href="./savings"><strong>예금·적금 이자</strong><span>단리·월복리·세후 만기 수령액</span></a></li>
+        <li><a href="./vat"><strong>부가가치세 10%</strong><span>공급가액·부가세·합계 역산</span></a></li>
+        <li><a href="./cheongyak"><strong>주택청약 가점</strong><span>84점 만점 무주택·부양가족·통장</span></a></li>
+        <li><a href="./text-counter"><strong>글자수·바이트</strong><span>공백 포함·제외·UTF-8·EUC-KR</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ── 자주 묻는 질문 ───────────────────────────────────────── -->
 <section class="container section" id="faq">
   <div class="card section-card">
@@ -396,6 +444,11 @@
       <a href="./severance">퇴직금·실업급여 계산기</a>
       <a href="./gift-tax">증여세 계산기</a>
       <a href="./allowance">주휴·연차수당 계산기</a>
+      <a href="./loan">대출 이자 계산기</a>
+      <a href="./savings">예금·적금 이자 계산기</a>
+      <a href="./vat">부가가치세 계산기</a>
+      <a href="./cheongyak">주택청약 가점 계산기</a>
+      <a href="./text-counter">글자수 세기 계산기</a>
     </nav>
     <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
     <p class="copyright">© 2026 월급계산소 · 입력한 금액은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
