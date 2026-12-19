@@ -604,36 +604,45 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .btn-outline { background: #fff; color: var(--brand); border-color: #C9D6F2; }
 .btn-outline:hover { background: #F3F7FF; }
 
-/* 광고 자리 */
-.ad-slot { border: 1.5px dashed #C9D5E8; border-radius: 16px; background: #FAFCFF; padding: 14px 16px; }
-.ad-slot--in-result { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .04); padding: 12px 14px; }
-.ad-placeholder { display: flex; align-items: center; gap: 10px; }
-.ad-badge {
-  flex: none;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  color: #7A889C;
-  border: 1px solid #C9D5E8;
-  border-radius: 6px;
-  padding: 2px 6px;
-  line-height: 1.5;
-}
-.ad-placeholder p { margin: 0; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.ad-placeholder strong { font-size: 12.5px; font-weight: 700; color: #43526A; }
-.ad-placeholder span { font-size: 11.5px; color: #8492A6; }
-.ad-slot--in-result .ad-badge { color: rgba(255, 255, 255, .72); border-color: rgba(255, 255, 255, .3); }
-.ad-slot--in-result .ad-placeholder strong { color: rgba(255, 255, 255, .82); }
-.ad-slot--in-result .ad-placeholder span { color: rgba(255, 255, 255, .52); }
-.ad-slot--leaderboard, .ad-slot--footer {
+/* 광고 자리 — 쿠팡 파트너스 다이나믹 배너 */
+.ad-slot--leaderboard {
   margin-top: 18px;
-  min-height: 96px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px 18px;
+  gap: 10px;
+  padding: 18px 16px 14px;
+  border: 1px solid #E6EBF4;
+  border-radius: 16px;
+  background: #FAFCFF;
 }
-.ad-slot--leaderboard .ad-placeholder, .ad-slot--footer .ad-placeholder { justify-content: center; }
+.coupang-banner {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.coupang-banner iframe {
+  display: block;
+  width: 680px;
+  max-width: 100%;
+  height: 140px;
+  margin: 0 auto;
+  border: 0;
+}
+.partner-notice {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #8492A6;
+  text-align: center;
+}
+.partner-notice--footer {
+  margin-top: 8px;
+  text-align: left;
+  color: #93A0B3;
+}
 
 /* ── 섹션 공통 ────────────────────────────────────────── */
 .section { margin-top: 34px; }
@@ -838,6 +847,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .bk-amt { font-size: 14px; }
   .bk-note { font-size: 11px; }
   .result-actions .btn { padding: 12px 10px; font-size: 13.5px; }
+  .ad-slot--leaderboard { padding: 14px 10px 12px; gap: 8px; }
 
   .section { margin-top: 26px; }
   .section-card { padding: 20px 18px; border-radius: 22px; }
