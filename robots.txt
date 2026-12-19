@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wolgeup-calc.pages.dev/sitemap.xml
