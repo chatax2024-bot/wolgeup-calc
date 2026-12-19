@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 프리랜서 3.3% 실수령액 · 종합소득세 환급 계산기 | 월급계산소</title>
+<meta name="description" content="프리랜서 인적용역 3.3% 원천징수(소득세 3% + 지방소득세 0.3%)를 뗀 실수령액을 세전·실수령 양방향으로 계산하고, 국세청 2025년 귀속 단순경비율(소프트웨어프리랜서 64.4%, 작가 58.7%, 퀵서비스배달원 79.4% 등)과 기본공제·표준세액공제로 5월 종합소득세 환급·추가납부 금액까지 미리 계산해 보세요.">
+<meta name="keywords" content="프리랜서 3.3% 계산기, 3.3% 실수령액, 프리랜서 실수령액 계산기, 종합소득세 환급 계산기, 단순경비율, 소프트웨어 프리랜서 경비율, 작가 단순경비율, 배달 라이더 종합소득세, 2026 종합소득세, 인적용역 3.3%">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="월급계산소">
+<meta name="theme-color" content="#0B1F3C">
+<link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/freelancer.html">
+
+<!-- Open Graph / 트위터 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 프리랜서 3.3% 실수령액 · 종합소득세 환급 계산기">
+<meta property="og:description" content="3.3% 원천징수 실수령액을 양방향으로 계산하고, 단순경비율로 5월 종합소득세 환급·추가납부까지 미리 확인하세요.">
+<meta property="og:url" content="https://wolgeup-calc.asdf524.workers.dev/freelancer.html">
+<meta property="og:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급계산소 프리랜서 3.3% 실수령액 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 프리랜서 3.3% 실수령액 · 종합소득세 환급 계산기">
+<meta name="twitter:description" content="3.3% 원천징수 실수령액과 종합소득세 환급액을 한 번에 계산하세요.">
+<meta name="twitter:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script src="./freelancer.js" defer></script>
+
+<!-- 구조화 데이터: 웹앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "월급계산소 2026 프리랜서 3.3% 실수령액 · 종합소득세 환급 계산기",
+  "url": "https://wolgeup-calc.asdf524.workers.dev/freelancer.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "프리랜서 인적용역 3.3% 원천징수 실수령액을 세전·실수령 양방향으로 계산하고, 국세청 2025년 귀속 단순경비율과 종합소득세 기본세율·기본공제·표준세액공제로 환급·추가납부 금액을 시뮬레이션하는 무료 웹 계산기.",
+  "featureList": [
+    "3.3% 원천징수(소득세 3% + 지방소득세 0.3%) 실수령액 계산",
+    "실수령액 → 세전 계약금액 역산",
+    "업종별 단순경비율(2025년 귀속) 적용",
+    "2026 종합소득세 기본세율 8단계·기본공제·표준세액공제 반영",
+    "기납부 3.3% 대비 환급·추가납부 시뮬레이션"
+  ],
+  "publisher": { "@type": "Organization", "name": "월급계산소", "url": "https://wolgeup-calc.asdf524.workers.dev/" }
+}
+</script>
+
+<!-- 구조화 데이터: FAQ (아래 자주 묻는 질문과 같은 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "프리랜서 3.3% 떼고 실수령액은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세전 계약금액 330만원이면 소득세 3%(99,000원)와 지방소득세 0.3%(9,900원)를 합한 108,900원을 뗀 3,191,100원이 실수령액입니다. 세전 1,000만원이면 원천징수 330,000원을 뺀 9,670,000원입니다. 위 계산기에 세전 금액을 넣거나 '실수령액으로 계산'으로 바꿔 실수령액에서 세전 금액을 역산할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3%는 어떤 세금인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3.3%는 고용관계 없이 독립된 자격으로 인적용역을 제공한 대가를 지급할 때 떼는 원천징수입니다. 소득세 3%(소득세법 제127조·제129조)와 그 소득세의 10%인 개인지방소득세 0.3%(지방세법 제103조의13)를 합친 비율입니다. 이때 떼는 세금은 5월 종합소득세 신고 때 미리 낸 세금(기납부세액)으로 정산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "종합소득세 신고를 하면 3.3%를 다 돌려받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 연간 총수입에서 필요경비(단순경비율 등)와 기본공제를 뺀 과세표준에 6~45% 세율을 적용한 결정세액을 계산하고, 여기에 지방소득세 10%를 더한 금액과 이미 3.3%로 낸 세금의 차이만 돌려받거나 더 냅니다. 예를 들어 수입 2,000만원인 소프트웨어 프리랜서(단순경비율 64.4%, 본인 1명, 표준세액공제 7만원)는 결정세액 약 29만 4천원으로, 기납부 66만원 대비 약 36만 6천원을 환급받는 것으로 추정됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "단순경비율은 어떻게 정해지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "국세청이 매년 3월 업종별로 고시합니다. 현재 최신 고시인 2025년 귀속 경비율(국세청고시 제2026-14호) 기준으로 소프트웨어프리랜서(업종코드 940926) 64.4%, 작가(940100) 58.7%, 학원강사·과외교습자(940903) 61.7%, 퀵서비스배달원(940918) 79.4%, 시각디자인(749910) 78.8%입니다. 업종코드가 940으로 시작하는 인적용역은 연 수입 4천만원까지는 기본율을, 4천만원을 넘는 부분에는 더 낮은 초과율을 적용합니다. 직전 연도 수입금액 요건을 충족해야 단순경비율을 쓸 수 있고, 2026년 귀속 경비율은 2027년 3월에 고시될 예정입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "기본공제와 표준세액공제는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본공제는 본인을 포함해 공제대상 가족 1명당 연 150만원입니다(소득세법 제50조). 표준세액공제는 산출세액에서 7만원을 빼 주는 세액공제로, 연금저축·보장성보험료 등 다른 특별세액공제를 신청하지 않은 경우에 적용됩니다. 이 계산기는 두 가지를 모두 반영하지만, 노란우산공제·연금저축·IRP 세액공제 등은 반영하지 않았습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "장부를 쓰면 세금이 더 줄어드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "단순경비율은 실제 지출과 상관없이 정해진 비율만큼만 경비로 인정합니다. 카드·현금영수증 등 실제 경비 증빙이 단순경비율보다 많으면 장부(복식부기·간편장부)를 작성해 신고하는 편이 유리할 수 있습니다. 반대로 직전 연도 수입이 일정 기준을 넘어 장부를 써야 할 사업자가 장부 없이 신고하면 무기장가산세가 붙을 수 있으니 신고 전에 세무사와 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3%가 아닌 8.8%로 떼는 경우도 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "8.8%는 사업자등록을 하지 않고 인적용역 외의 사업소득(과세 대상 용역)을 지급받을 때 적용되는 원천징수율(소득세 3% + 지방소득세 0.3%에 부가가치세 10%를 포함한 금액을 떼는 방식)로, 이 계산기의 3.3% 대상과 다릅니다. 이 계산기는 사업자등록 여부와 상관없이 개인 인적용역 사업소득에 3.3%가 원천징수된 경우를 기준으로 합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="월급계산소 홈">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#16309C"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgMark)"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">월급계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="월급계산소 계산기">
+      <a href="./"><span class="nav-full">연봉 실수령액</span><span class="nav-short">연봉</span></a>
+      <a href="./freelancer.html" class="is-active" aria-current="page"><span class="nav-full">프리랜서 3.3%</span><span class="nav-short">3.3%</span></a>
+      <a href="./severance.html"><span class="nav-full">퇴직금·실업급여</span><span class="nav-short">퇴직금</span></a>
+      <a href="./gift-tax.html"><span class="nav-full">증여세</span><span class="nav-short">증여세</span></a>
+      <a href="./allowance.html"><span class="nav-full">주휴·연차수당</span><span class="nav-short">수당</span></a>
+    </nav>
+    <span class="header-pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2026년 최신 기준
+    </span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero container">
+  <span class="eyebrow">2026년 3.3% 원천징수 · 국세청 단순경비율(2025년 귀속)</span>
+  <h1>프리랜서 3.3% 실수령액 · 종합소득세 환급 계산기</h1>
+  <p class="hero-sub">세전 계약금액에서 <strong>3.3%를 뗀 실수령액</strong>을 바로 계산하고, 연간 수입으로 <strong>5월 종합소득세 환급·추가납부</strong>까지 미리 확인해 보세요.</p>
+  <ul class="hero-chips" aria-label="이 계산기의 특징">
+    <li>회원가입 없음</li>
+    <li>입력값 서버 전송 없음</li>
+    <li>세전 ↔ 실수령 양방향 계산</li>
+    <li>국세청 고시 단순경비율 반영</li>
+  </ul>
+</section>
+
+<!-- ── 1) 3.3% 실수령액 ────────────────────────────────────── -->
+<section class="container tool" aria-label="3.3% 실수령액 계산">
+  <div class="tool-grid">
+
+    <form class="card input-card" id="flForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="segmented" id="flModeSwitch" role="group" aria-label="입력 기준">
+        <button type="button" data-mode="gross" class="is-active" aria-pressed="true">세전 금액으로 계산</button>
+        <button type="button" data-mode="net" aria-pressed="false">실수령액으로 계산</button>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label" for="flAmountInput" id="flAmountLabel">세전 계약금액 <small>총 지급액</small></label>
+          <span class="unit-tag" id="flAmountUnit">세전 금액</span>
+        </div>
+        <div class="amount-box">
+          <input id="flAmountInput" name="amount" type="text" inputmode="numeric" value="3,300,000" aria-describedby="flAmountHint" spellcheck="false">
+          <span class="amount-suffix">원</span>
+        </div>
+        <p class="hint" id="flAmountHint">세전 330만원 → 실수령 3,191,100원</p>
+        <div class="chips" id="flQuickChips" role="group" aria-label="빠른 선택">
+          <button type="button" data-amount="1000000">100만</button>
+          <button type="button" data-amount="2000000">200만</button>
+          <button type="button" data-amount="3300000">330만</button>
+          <button type="button" data-amount="5000000">500만</button>
+          <button type="button" data-amount="10000000">1,000만</button>
+        </div>
+      </div>
+
+      <div class="hint">3.3% = 소득세 3% + 개인지방소득세 0.3%(소득세의 10%) · 원천징수 금액은 10원 미만 절사</div>
+    </form>
+
+    <div class="result-card" aria-label="3.3% 실수령액 계산 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label" id="flResLabel">3.3% 공제 후 실수령액</span>
+        <span class="result-pill">원천징수 3.3%</span>
+      </div>
+      <p class="result-number"><span id="flNet" aria-live="polite">3,191,100</span><small>원</small></p>
+
+      <dl class="result-quick">
+        <div><dt>세전 금액</dt><dd id="flGross">3,300,000원</dd></div>
+        <div><dt>원천징수 합계 <em>3.3%</em></dt><dd id="flWithholding">108,900원</dd></div>
+        <div><dt>연간 환산 세전</dt><dd id="flAnnualGross">39,600,000원</dd></div>
+      </dl>
+
+      <h2 class="bk-title">원천징수 내역</h2>
+      <ul class="breakdown" id="flBreakdownList" aria-label="원천징수 내역"></ul>
+
+      <div class="result-actions">
+        <button type="button" id="flCopyBtn" class="btn btn-light">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          결과 복사
+        </button>
+        <button type="button" id="flShareBtn" class="btn btn-ghost">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="15" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9l6-3M7 11l6 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          공유
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 2) 연간 종합소득세 정산 시뮬레이션 ─────────────────── -->
+<section class="container section" id="annual">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow eyebrow--dark">5월 종합소득세 신고 대비</span>
+      <h2>연간 종합소득세 환급 시뮬레이션</h2>
+    </div>
+    <p class="section-note">연간 총수입과 업종만 고르면 단순경비율로 필요경비를 인정해 <strong>기납부 3.3%</strong>와 <strong>예상 결정세액</strong>의 차이를 계산해요.</p>
+  </div>
+
+  <div class="tool-grid">
+    <form class="card input-card" id="flAnnualForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="field">
+        <label class="field-label" for="flAnnualIncome">연간 총수입 <span class="unit-tag">세전 · 3.3% 원천징수 기준</span></label>
+        <div class="amount-box">
+          <input id="flAnnualIncome" name="annualIncome" type="text" inputmode="numeric" value="40,000,000" spellcheck="false">
+          <span class="amount-suffix">원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="flIndLabel">업종 (단순경비율) <small>국세청 2025년 귀속</small></span>
+        <div class="chips" id="flIndustryChips" role="group" aria-labelledby="flIndLabel">
+          <button type="button" data-industry="it" aria-pressed="true">IT·개발 <small>64.4%</small></button>
+          <button type="button" data-industry="design" aria-pressed="false">디자인 <small>78.8%</small></button>
+          <button type="button" data-industry="writer" aria-pressed="false">작가·번역 <small>58.7%</small></button>
+          <button type="button" data-industry="lecturer" aria-pressed="false">강사·과외 <small>61.7%</small></button>
+          <button type="button" data-industry="delivery" aria-pressed="false">배달·퀵 <small>79.4%</small></button>
+          <button type="button" data-industry="other" aria-pressed="false">기타 자영업 <small>64.1%</small></button>
+        </div>
+        <p class="hint" id="flIndustryHint">소프트웨어프리랜서 · 업종코드 940926 · 단순경비율 64.4% (연 4,000만원 초과분 50.2%) · 인적용역</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="flDepLabel">기본공제 대상 인원 <small>본인 포함 · 1명당 150만원</small></span>
+        <div class="stepper" role="group" aria-labelledby="flDepLabel">
+          <button type="button" id="flDepMinus" aria-label="공제대상 인원 한 명 줄이기">−</button>
+          <output id="flDepValue" aria-live="polite">1명</output>
+          <button type="button" id="flDepPlus" aria-label="공제대상 인원 한 명 늘리기">+</button>
+        </div>
+        <p class="hint">배우자·직계존비속 등 공제대상 가족을 포함해 입력하세요.</p>
+      </div>
+
+      <label class="switch-row" for="flStdCredit">
+        <input type="checkbox" id="flStdCredit" role="switch" checked>
+        <span class="switch" aria-hidden="true"></span>
+        <span class="switch-text"><strong>표준세액공제 7만원 반영</strong><small>산출세액에서 7만원 공제 (특별세액공제 미적용 시)</small></span>
+      </label>
+    </form>
+
+    <div class="result-card" aria-label="연간 종합소득세 시뮬레이션 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label" id="flAnnualLabel">예상 환급액</span>
+        <span class="result-pill" id="flAnnualPill">환급</span>
+      </div>
+      <p class="result-number"><span id="flAnnualDiff" aria-live="polite">556,160</span><small>원</small></p>
+
+      <dl class="result-quick">
+        <div><dt>기납부세액 <em>3.3%</em></dt><dd id="flAnnualWithheld">1,320,000원</dd></div>
+        <div><dt>예상 결정세액</dt><dd id="flAnnualDetermined">763,840원</dd></div>
+        <div><dt>추정 사업소득금액</dt><dd id="flAnnualBusinessIncome">14,240,000원</dd></div>
+      </dl>
+
+      <div class="bk-summary">
+        <div><span>과세표준</span><strong id="flAnnualTaxBase">12,740,000원</strong></div>
+        <div><span>적용 세율</span><strong id="flAnnualRate">6% 구간</strong></div>
+      </div>
+
+      <h2 class="bk-title">정산 내역</h2>
+      <ul class="breakdown" id="flAnnualBreakdown" aria-label="종합소득세 정산 내역"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── 요율표 · 단순경비율 표 ─────────────────────────────── -->
+<section class="container section" id="rates">
+  <div class="two-col">
+    <div class="card section-card">
+      <h2>2026 종합소득세 기본세율</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1,400만원 이하</td><td>6%</td><td>없음</td></tr>
+            <tr><td>1,400만 ~ 5,000만원</td><td>15%</td><td>126만원</td></tr>
+            <tr><td>5,000만 ~ 8,800만원</td><td>24%</td><td>576만원</td></tr>
+            <tr><td>8,800만 ~ 1억 5,000만원</td><td>35%</td><td>1,544만원</td></tr>
+            <tr><td>1억 5,000만 ~ 3억원</td><td>38%</td><td>1,994만원</td></tr>
+            <tr><td>3억 ~ 5억원</td><td>40%</td><td>2,594만원</td></tr>
+            <tr><td>5억 ~ 10억원</td><td>42%</td><td>3,594만원</td></tr>
+            <tr><td>10억원 초과</td><td>45%</td><td>6,594만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">출처: 소득세법 제55조 · 국세청 기본세율표 · 결정세액에 개인지방소득세 10% 별도 부과</p>
+    </div>
+
+    <div class="card section-card">
+      <h2>업종별 단순경비율 (2025년 귀속)</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">업종 (코드)</th><th scope="col">단순경비율</th><th scope="col" class="hide-sm">4천만원 초과분</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>소프트웨어프리랜서 (940926)</td><td><strong>64.4%</strong></td><td class="hide-sm">50.2%</td></tr>
+            <tr><td>시각디자인 (749910)</td><td><strong>78.8%</strong></td><td class="hide-sm">없음</td></tr>
+            <tr><td>작가 (940100)</td><td><strong>58.7%</strong></td><td class="hide-sm">42.2%</td></tr>
+            <tr><td>학원강사·과외교습자 (940903)</td><td><strong>61.7%</strong></td><td class="hide-sm">46.4%</td></tr>
+            <tr><td>퀵서비스배달원 (940918)</td><td><strong>79.4%</strong></td><td class="hide-sm">71.2%</td></tr>
+            <tr><td>기타자영업 (940909)</td><td><strong>64.1%</strong></td><td class="hide-sm">49.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">출처: 국세청고시 제2026-14호 「2025년 귀속 경비율 고시」(2026.3.30.) · 인적용역(940***) 수입 4천만원 초과분은 초과율 적용</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 계산 기준 · 출처 ───────────────────────────────────── -->
+<section class="container section" id="basis">
+  <div class="card section-card">
+    <h2>계산 기준과 출처</h2>
+    <ul class="basis-list">
+      <li><strong>3.3% 원천징수</strong> — 소득세 3%(소득세법 제127조·제129조) + 개인지방소득세 0.3%(지방세법 제103조의13, 소득세의 10%). 사업·법인·국가 등이 인적용역 사업소득을 지급할 때 원천징수합니다.</li>
+      <li><strong>단순경비율</strong> — 국세청고시 제2026-14호(2025년 귀속, 2026. 3. 30. 고시). <em>인적용역(업종코드 940***)</em>은 수입 4,000만원 이하 기본율, 4,000만원 초과분은 초과율을 적용합니다. 2026년 귀속 경비율은 2027년 3월 고시 예정이라 최신 고시인 2025년 귀속 값을 사용했습니다.</li>
+      <li><strong>단순경비율 적용 요건</strong> — 직전 연도 수입금액이 업종별 기준(서비스·인적용역 3,600만원 등) 미만이거나 새로 사업을 시작한 경우 등에 적용됩니다. 요건에 해당하지 않으면 기준경비율·장부 신고 대상이 될 수 있습니다.</li>
+      <li><strong>기본공제</strong> — 본인을 포함한 공제대상 1명당 연 150만원(소득세법 제50조). 계산기에서는 사업소득금액 한도 내에서 공제합니다.</li>
+      <li><strong>표준세액공제</strong> — 연 7만원을 산출세액에서 공제(소득세법 제59조의4). 연금저축·보장성보험·의료비·교육비 등 특별세액공제를 신청하면 표준세액공제는 적용되지 않습니다.</li>
+      <li><strong>산출세액·지방소득세</strong> — 과세표준 × 세율 − 누진공제(소득세법 제55조), 결정세액(국세)의 10%를 개인지방소득세로 더합니다(10원 미만 절사).</li>
+      <li><strong>기납부세액</strong> — 연간 총수입에 3.3%가 원천징수됐다고 가정합니다. 3.3%가 아닌 다른 비율로 원천징수됐거나 원천징수가 없는 수입(해외 플랫폼 등)은 결과가 달라집니다.</li>
+      <li><strong>반영하지 않는 것</strong> — 노란우산공제·연금저축·IRP 세액공제, 경로우대·장애인 등 추가 공제, 실제 장부상 경비(카드·세금계산서), 중간예납·기장세액공제, 부가가치세, 2026년 이후 개정 세법. 단순경비율은 추계 신고용 경비율이므로 정확한 세액은 국세청 홈택스나 세무사와 확인하세요.</li>
+      <li><strong>기준 확인일</strong> — 2026-12-20.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 자주 묻는 질문 ─────────────────────────────────────── -->
+<section class="container section" id="faq">
+  <div class="card section-card">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>프리랜서 3.3% 떼고 실수령액은 얼마인가요?</summary>
+        <div class="faq-a"><p>세전 계약금액 330만원이면 소득세 3%(99,000원)와 지방소득세 0.3%(9,900원)를 합한 108,900원을 뗀 <strong>3,191,100원</strong>이 실수령액입니다. 세전 1,000만원이면 원천징수 330,000원을 뺀 9,670,000원입니다. 위 계산기에 세전 금액을 넣거나 ‘실수령액으로 계산’으로 바꿔 실수령액에서 세전 금액을 역산할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>3.3%는 어떤 세금인가요?</summary>
+        <div class="faq-a"><p>3.3%는 고용관계 없이 독립된 자격으로 인적용역을 제공한 대가를 지급할 때 떼는 원천징수입니다. 소득세 3%(소득세법 제127조·제129조)와 그 소득세의 10%인 개인지방소득세 0.3%(지방세법 제103조의13)를 합친 비율입니다. 이때 떼는 세금은 5월 종합소득세 신고 때 미리 낸 세금(기납부세액)으로 정산됩니다.</p></div>
+      </details>
+      <details>
+        <summary>종합소득세 신고를 하면 3.3%를 다 돌려받나요?</summary>
+        <div class="faq-a"><p>아니요. 연간 총수입에서 필요경비(단순경비율 등)와 기본공제를 뺀 과세표준에 6~45% 세율을 적용한 결정세액을 계산하고, 여기에 지방소득세 10%를 더한 금액과 이미 3.3%로 낸 세금의 차이만 돌려받거나 더 냅니다. 예를 들어 수입 2,000만원인 소프트웨어 프리랜서(단순경비율 64.4%, 본인 1명, 표준세액공제 7만원)는 결정세액 약 29만 4천원으로, 기납부 66만원 대비 약 <strong>36만 6천원</strong>을 환급받는 것으로 추정됩니다.</p></div>
+      </details>
+      <details>
+        <summary>단순경비율은 어떻게 정해지나요?</summary>
+        <div class="faq-a"><p>국세청이 매년 3월 업종별로 고시합니다. 현재 최신 고시인 2025년 귀속 경비율(국세청고시 제2026-14호) 기준으로 소프트웨어프리랜서(업종코드 940926) 64.4%, 작가(940100) 58.7%, 학원강사·과외교습자(940903) 61.7%, 퀵서비스배달원(940918) 79.4%, 시각디자인(749910) 78.8%입니다. 업종코드가 940으로 시작하는 인적용역은 연 수입 4천만원까지는 기본율을, 4천만원을 넘는 부분에는 더 낮은 초과율을 적용합니다. 직전 연도 수입금액 요건을 충족해야 단순경비율을 쓸 수 있고, 2026년 귀속 경비율은 2027년 3월에 고시될 예정입니다.</p></div>
+      </details>
+      <details>
+        <summary>기본공제와 표준세액공제는 얼마인가요?</summary>
+        <div class="faq-a"><p>기본공제는 본인을 포함해 공제대상 가족 1명당 연 150만원입니다(소득세법 제50조). 표준세액공제는 산출세액에서 7만원을 빼 주는 세액공제로, 연금저축·보장성보험료 등 다른 특별세액공제를 신청하지 않은 경우에 적용됩니다. 이 계산기는 두 가지를 모두 반영하지만, 노란우산공제·연금저축·IRP 세액공제 등은 반영하지 않았습니다.</p></div>
+      </details>
+      <details>
+        <summary>장부를 쓰면 세금이 더 줄어드나요?</summary>
+        <div class="faq-a"><p>단순경비율은 실제 지출과 상관없이 정해진 비율만큼만 경비로 인정합니다. 카드·현금영수증 등 실제 경비 증빙이 단순경비율보다 많으면 장부(복식부기·간편장부)를 작성해 신고하는 편이 유리할 수 있습니다. 반대로 직전 연도 수입이 일정 기준을 넘어 장부를 써야 할 사업자가 장부 없이 신고하면 무기장가산세가 붙을 수 있으니 신고 전에 세무사와 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>3.3%가 아닌 8.8%로 떼는 경우도 있나요?</summary>
+        <div class="faq-a"><p>8.8%는 사업자등록을 하지 않고 인적용역 외의 사업소득(과세 대상 용역)을 지급받을 때 적용되는 원천징수율(소득세 3% + 지방소득세 0.3%에 부가가치세 10%를 포함한 금액을 떼는 방식)로, 이 계산기의 3.3% 대상과 다릅니다. 이 계산기는 사업자등록 여부와 상관없이 개인 인적용역 사업소득에 3.3%가 원천징수된 경우를 기준으로 합니다.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 광고 자리: 본문 아래 — 쿠팡 파트너스 다이나믹 배너 -->
+  <aside class="ad-slot ad-slot--leaderboard" data-ad-slot="leaderboard" aria-label="광고 영역">
+    <div class="coupang-banner">
+      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069387&template=carousel&trackingCode=AF7334563&subId=&width=680&height=140&tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+    <p class="partner-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark logo-mark--sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#16309C"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>월급계산소</span>
+    </div>
+    <nav class="footer-nav" aria-label="계산기 바로가기">
+      <a href="./">연봉 실수령액 계산기</a>
+      <a href="./freelancer.html">프리랜서 3.3% 계산기</a>
+      <a href="./severance.html">퇴직금·실업급여 계산기</a>
+      <a href="./gift-tax.html">증여세 계산기</a>
+      <a href="./allowance.html">주휴·연차수당 계산기</a>
+    </nav>
+    <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
+    <p class="copyright">© 2026 월급계산소 · 입력한 금액은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+    <p class="partner-notice partner-notice--footer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 증여세 간편 계산기 | 자녀·배우자 공제·혼인출산 1억·세율 10~50% - 월급계산소</title>
+<meta name="description" content="2026년 상속세 및 증여세법 기준으로 증여재산가액과 수증자 관계별 증여재산공제(배우자 6억, 성인 자녀 5천만, 미성년 2천만, 기타친족 1천만), 혼인·출산 공제 1억, 10년 내 합산 증여액, 10~50% 누진세율과 기한 내 신고세액공제 3%를 반영해 낼 증여세를 간편하게 계산합니다.">
+<meta name="keywords" content="2026 증여세 계산기, 증여세 간편 계산기, 증여재산공제, 자녀 증여세 5천만, 배우자 증여 6억, 미성년 자녀 증여 2천만, 혼인 증여재산공제 1억, 출산 증여 공제, 증여세율 10% 20% 30% 40% 50%, 증여세 신고세액공제 3%, 10년 합산 증여">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="월급계산소">
+<meta name="theme-color" content="#0B1F3C">
+<link rel="canonical" href="https://wolgeup-calc.asdf524.workers.dev/gift-tax.html">
+
+<!-- Open Graph / 트위터 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 증여세 간편 계산기 — 공제 한도·세율·신고세액공제 3%">
+<meta property="og:description" content="증여재산가액과 관계만 고르면 증여재산공제·혼인출산 공제·10년 합산·누진세율로 예상 증여세를 바로 계산.">
+<meta property="og:url" content="https://wolgeup-calc.asdf524.workers.dev/gift-tax.html">
+<meta property="og:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월급계산소 2026 증여세 간편 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 증여세 간편 계산기 — 월급계산소">
+<meta name="twitter:description" content="배우자·자녀 증여 공제 한도와 세율, 낼 증여세를 1초에 계산하세요.">
+<meta name="twitter:image" content="https://wolgeup-calc.asdf524.workers.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2316309C'/%3E%3Cpath d='M10 12l4.5 15L20 16l5.5 11L30 12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h15M12.5 22.5h15' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script src="./gift-tax.js" defer></script>
+
+<!-- 구조화 데이터: 웹앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "월급계산소 2026 증여세 간편 계산기",
+  "url": "https://wolgeup-calc.asdf524.workers.dev/gift-tax.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "증여재산가액과 수증자 관계별 증여재산공제, 혼인·출산 공제 1억, 10년 내 동일인 합산 증여액, 증여세 세율 10~50% 누진공제와 기한 내 신고세액공제 3%를 반영해 예상 증여세를 계산하는 무료 웹 계산기.",
+  "featureList": [
+    "관계별 증여재산공제(배우자 6억~기타친족 1천만)",
+    "혼인·출산 증여재산공제 1억원 추가",
+    "10년 내 동일인 합산 증여액 반영",
+    "증여세 세율 10~50% 누진공제",
+    "과세최저한 50만원 및 신고세액공제 3% 반영"
+  ],
+  "publisher": { "@type": "Organization", "name": "월급계산소", "url": "https://wolgeup-calc.asdf524.workers.dev/" }
+}
+</script>
+
+<!-- 구조화 데이터: FAQ (아래 자주 묻는 질문과 같은 내용) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "증여세를 내지 않아도 되는 공제 한도는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "증여자와 관계에 따라 10년간 합산 공제 한도가 다릅니다. 배우자에게서 6억원, 직계존속(부모·조부모)에게서 성인 자녀는 5천만원·미성년 자녀는 2천만원, 직계비속으로부터 직계존속이 받으면 5천만원, 그 밖의 4촌 이내 혈족·3촌 이내 인척에게서 1천만원까지 공제받습니다. 예를 들어 성인 자녀가 부모에게 5,000만원을 받으면 증여세는 0원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "혼인·출산 증여재산공제 1억원은 어떤 조건인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "직계존속이 자녀에게 혼인신고일 전후 2년 이내이거나 자녀의 출생일·입양일부터 2년 이내에 재산을 증여하면 기본공제(성인 5천만원)와 별도로 1억원을 추가로 공제받습니다. 혼인 공제와 출산·입양 공제를 합쳐 평생 1억원 한도이며, 2024년 1월 1일 이후 증여분부터 적용됩니다. 부모와 조부모가 각각 1억원씩 받는 것이 아니라 직계존속 전체 합쳐 1억원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "증여세 세율은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "과세표준 1억원 이하 10%, 5억원 이하 20%(누진공제 1천만원), 10억원 이하 30%(6천만원), 30억원 이하 40%(1억 6천만원), 30억원 초과 50%(4억 6천만원)입니다. 산출세액 = 과세표준 × 세율 − 누진공제이며, 과세표준이 50만원 미만이면 과세하지 않습니다. 예를 들어 성인 자녀에게 1억원을 증여하면 공제 5천만원을 뺀 과세표준 5천만원에 10%를 적용해 산출세액 500만원, 기한 내 신고세액공제 3%(15만원)를 빼면 485만원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "10년 안에 받은 증여는 어떻게 합산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "증여일 전 10년 이내에 동일인(증여자가 직계존속이면 그 배우자 포함)으로부터 받은 증여재산가액 합계가 1천만원 이상이면 이번 증여세 과세가액에 합산합니다. 증여재산공제 한도는 수증자 기준으로 10년간 누적 적용되므로, 예전에 공제를 받은 금액만큼 남은 한도가 줄어듭니다. 부모 각각 5천만원씩 받아도 직계존속 전체 공제 한도 5천만원을 함께 씁니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "증여세 신고 기한과 신고세액공제는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "증여세는 증여일이 속하는 달의 말일부터 3개월 이내에 신고·납부해야 합니다. 기한 내에 신고하면 산출세액의 3%를 신고세액공제로 빼 줍니다. 기한을 넘기면 무신고가산세(납부할 세액의 20%)와 납부지연가산세가 붙을 수 있으니 주의하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기가 반영하지 않는 것은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세대생략 할증과세(자녀가 아닌 손주에게 증여하면 산출세액의 30% 할증), 감정평가수수료, 부담부증여 시 인수 채무, 비상장주식·부동산의 시가 평가 차이, 이전 증여세 기납부세액공제, 증여재산에 담보된 채무, 배우자·자녀 외의 공제 등은 반영하지 않은 간편 계산입니다. 이전 증여에 기본공제를 먼저 쓴 것으로 보고 잔여 한도만 공제합니다. 정확한 세액은 국세청 홈택스나 세무사와 확인하세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="월급계산소 홈">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#16309C"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="12" fill="url(#lgMark)"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">월급계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="월급계산소 계산기">
+      <a href="./"><span class="nav-full">연봉 실수령액</span><span class="nav-short">연봉</span></a>
+      <a href="./freelancer.html"><span class="nav-full">프리랜서 3.3%</span><span class="nav-short">3.3%</span></a>
+      <a href="./severance.html"><span class="nav-full">퇴직금·실업급여</span><span class="nav-short">퇴직금</span></a>
+      <a href="./gift-tax.html" class="is-active" aria-current="page"><span class="nav-full">증여세</span><span class="nav-short">증여세</span></a>
+      <a href="./allowance.html"><span class="nav-full">주휴·연차수당</span><span class="nav-short">수당</span></a>
+    </nav>
+    <span class="header-pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      2026년 최신 기준
+    </span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero container">
+  <span class="eyebrow">상속세 및 증여세법 2026년 기준 · 신고세액공제 3% 반영</span>
+  <h1>2026 증여세 간편 계산기</h1>
+  <p class="hero-sub">증여 금액과 관계만 고르면 <strong>증여재산공제·혼인출산 공제 1억</strong>, 10년 합산 증여액, <strong>10~50% 누진세율</strong>로 예상 증여세를 바로 계산해 드려요.</p>
+  <ul class="hero-chips" aria-label="이 계산기의 특징">
+    <li>회원가입 없음</li>
+    <li>입력값 서버 전송 없음</li>
+    <li>관계별 공제 한도 2026년 기준</li>
+    <li>기한 내 신고 3% 세액공제</li>
+  </ul>
+</section>
+
+<section class="container tool" aria-label="증여세 계산">
+  <div class="tool-grid">
+
+    <!-- ── 입력 카드 ─────────────────────────────────────── -->
+    <form class="card input-card" id="gtForm" autocomplete="off" novalidate onsubmit="return false">
+      <div class="field">
+        <label class="field-label" for="gtAmount">증여재산가액 <span class="unit-tag">이번 증여</span></label>
+        <div class="amount-box">
+          <input id="gtAmount" name="giftAmount" type="text" inputmode="numeric" value="100,000,000" spellcheck="false">
+          <span class="amount-suffix">원</span>
+        </div>
+        <div class="chips" id="gtQuickChips" role="group" aria-label="빠른 선택">
+          <button type="button" data-amount="30000000">3,000만</button>
+          <button type="button" data-amount="50000000">5,000만</button>
+          <button type="button" data-amount="100000000">1억</button>
+          <button type="button" data-amount="300000000">3억</button>
+          <button type="button" data-amount="500000000">5억</button>
+          <button type="button" data-amount="1000000000">10억</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="gtRelation">증여자 → 수증자 관계 <small>수증자 기준</small></label>
+        <select id="gtRelation" name="relation">
+          <option value="spouse">배우자 → 배우자 (공제 6억원)</option>
+          <option value="parent-adult" selected>직계존속 → 성인 자녀 (공제 5천만원)</option>
+          <option value="parent-minor">직계존속 → 미성년 자녀 (공제 2천만원)</option>
+          <option value="child-parent">직계비속 → 직계존속 (공제 5천만원)</option>
+          <option value="relative">기타 친족 (4촌 이내 혈족·3촌 이내 인척, 공제 1천만원)</option>
+          <option value="other">기타 (공제 없음)</option>
+        </select>
+        <p class="hint" id="gtRelationHint">직계존속 → 성인 자녀 · 10년 합산 공제 5,000만원</p>
+      </div>
+
+      <label class="switch-row" id="gtMarriageRow" for="gtMarriage">
+        <input type="checkbox" id="gtMarriage" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+        <span class="switch-text"><strong>혼인·출산 증여재산공제 1억원 추가</strong><small id="gtMarriageHint">혼인신고일 전후 2년·출생(입양)일부터 2년 이내 1억원 추가 (기본공제와 별도, 평생 1억)</small></span>
+      </label>
+
+      <div class="field">
+        <label class="field-label" for="gtPrior">10년 내 동일인 합산 증여액 <small>이전에 이미 받은 증여</small></label>
+        <div class="input-inline">
+          <input id="gtPrior" name="priorGift" type="text" inputmode="numeric" value="0">
+          <span>원</span>
+        </div>
+        <p class="hint">1천만원 이상이면 과세가액에 합산하고, 그 금액만큼 기본공제를 먼저 쓴 것으로 계산해요.</p>
+      </div>
+
+      <details class="advanced">
+        <summary>고급 설정 <span>신고세액공제 적용</span></summary>
+        <div class="advanced-body">
+          <label class="switch-row" for="gtFilingCredit">
+            <input type="checkbox" id="gtFilingCredit" role="switch" checked>
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-text"><strong>기한 내 신고 (3% 세액공제)</strong><small>증여일이 속한 달의 말일부터 3개월 이내 신고 가정</small></span>
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <!-- ── 결과 카드 ─────────────────────────────────────── -->
+    <div class="result-card" aria-label="증여세 계산 결과">
+      <div class="result-glow" aria-hidden="true"></div>
+      <div class="result-head">
+        <span class="result-label">예상 증여세 (납부할 세액)</span>
+        <span class="result-pill" id="gtPill">기한 내 신고 3% 공제 반영</span>
+      </div>
+      <p class="result-number"><span id="gtTaxDue" aria-live="polite">4,850,000</span><small>원</small></p>
+
+      <dl class="result-quick">
+        <div><dt>과세표준</dt><dd id="gtTaxBase">50,000,000원</dd></div>
+        <div><dt>공제 합계</dt><dd id="gtDeduction">50,000,000원</dd></div>
+        <div><dt>적용 세율</dt><dd id="gtRateLabel">10%</dd></div>
+      </dl>
+
+      <div class="bk-summary">
+        <div><span>산출세액</span><strong id="gtComputedTax">5,000,000원</strong></div>
+        <div><span>신고세액공제 (3%)</span><strong id="gtFilingDiscount">150,000원</strong></div>
+      </div>
+
+      <h2 class="bk-title">계산 내역</h2>
+      <ul class="breakdown" id="gtBreakdownList" aria-label="증여세 계산 내역"></ul>
+
+      <div class="result-actions">
+        <button type="button" id="gtCopyBtn" class="btn btn-light">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          결과 복사
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 공제 한도 · 세율표 ─────────────────────────────────── -->
+<section class="container section" id="rates">
+  <div class="two-col">
+    <div class="card section-card">
+      <h2>관계별 증여재산공제 (10년 합산)</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">증여자 → 수증자</th><th scope="col">공제 한도</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>배우자</strong></td><td>6억원 (법률혼)</td></tr>
+            <tr><td><strong>직계존속 → 성인 자녀</strong></td><td>5천만원</td></tr>
+            <tr><td><strong>직계존속 → 미성년 자녀</strong></td><td>2천만원</td></tr>
+            <tr><td><strong>직계비속 → 직계존속</strong></td><td>5천만원</td></tr>
+            <tr><td><strong>기타 친족</strong></td><td>1천만원 (4촌 이내 혈족·3촌 이내 인척)</td></tr>
+            <tr><td><strong>혼인·출산 공제</strong></td><td>1억원 추가 (직계존속, 평생 합쳐 1억)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">출처: 상속세 및 증여세법 제53조·제53조의2 (2026. 1. 2. 시행) · 국세청 증여세 안내</p>
+    </div>
+
+    <div class="card section-card">
+      <h2>증여세 세율 (2026년)</h2>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1억원 이하</td><td><strong>10%</strong></td><td>없음</td></tr>
+            <tr><td>1억원 초과 ~ 5억원 이하</td><td><strong>20%</strong></td><td>1천만원</td></tr>
+            <tr><td>5억원 초과 ~ 10억원 이하</td><td><strong>30%</strong></td><td>6천만원</td></tr>
+            <tr><td>10억원 초과 ~ 30억원 이하</td><td><strong>40%</strong></td><td>1억 6천만원</td></tr>
+            <tr><td>30억원 초과</td><td><strong>50%</strong></td><td>4억 6천만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">출처: 상속세 및 증여세법 제56조·제26조 · 과세표준 50만원 미만은 과세최저한으로 과세하지 않음(제55조②)</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="basis">
+  <div class="card section-card">
+    <h2>계산 기준과 출처</h2>
+    <ul class="basis-list">
+      <li><strong>증여재산공제</strong> — 수증자(받는 사람) 기준, 10년간 누적 한도입니다. 배우자 6억원, 직계존속으로부터 성인 5천만원·미성년 2천만원, 직계비속으로부터 5천만원, 그 밖의 4촌 이내 혈족·3촌 이내 인척으로부터 1천만원(상속세 및 증여세법 제53조).</li>
+      <li><strong>혼인·출산 증여재산공제</strong> — 직계존속으로부터 혼인신고일 전후 2년 또는 자녀의 출생일·입양일부터 2년 이내 증여 시 1억원 추가(제53조의2). 기본공제와 별도이며 혼인·출산을 합쳐 평생 1억원 한도, 2024년 1월 1일 이후 증여분부터 적용.</li>
+      <li><strong>10년 내 동일인 합산</strong> — 증여일 전 10년 이내 동일인(증여자가 직계존속이면 그 배우자 포함)으로부터 받은 증여재산가액 합계가 1천만원 이상이면 이번 과세가액에 합산합니다(제47조②). 이 계산기는 이전 증여가 기본공제를 먼저 쓴 것으로 보고 잔여 한도만 공제합니다.</li>
+      <li><strong>과세표준·과세최저한</strong> — 증여세 과세가액 − 증여재산공제. 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조②).</li>
+      <li><strong>세율·신고세액공제</strong> — 과세표준 × 세율 − 누진공제(제56조, 제26조 준용). 증여일이 속하는 달의 말일부터 3개월 이내 신고하면 산출세액의 3%를 신고세액공제로 뺍니다(제68조·제69조).</li>
+      <li><strong>반영하지 않는 것</strong> — 세대생략 할증과세(30%, 미성년 20억원 초과 시 40%), 감정평가수수료, 부담부증여의 채무 인수, 비상장주식·부동산 평가액 차이, 이전 증여세 기납부세액공제, 과거에 혼인·출산 공제를 받은 금액, 신고 기한 경과에 따른 가산세. 실제 신고 전에는 국세청 홈택스·세무 전문가와 확인하세요.</li>
+      <li><strong>기준 확인일</strong> — 2026-12-20.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── 자주 묻는 질문 ─────────────────────────────────────── -->
+<section class="container section" id="faq">
+  <div class="card section-card">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>증여세를 내지 않아도 되는 공제 한도는 얼마인가요?</summary>
+        <div class="faq-a"><p>증여자와 관계에 따라 10년간 합산 공제 한도가 다릅니다. 배우자에게서 6억원, 직계존속(부모·조부모)에게서 성인 자녀는 5천만원·미성년 자녀는 2천만원, 직계비속으로부터 직계존속이 받으면 5천만원, 그 밖의 4촌 이내 혈족·3촌 이내 인척에게서 1천만원까지 공제받습니다. 예를 들어 성인 자녀가 부모에게 5,000만원을 받으면 증여세는 0원입니다.</p></div>
+      </details>
+      <details>
+        <summary>혼인·출산 증여재산공제 1억원은 어떤 조건인가요?</summary>
+        <div class="faq-a"><p>직계존속이 자녀에게 혼인신고일 전후 2년 이내이거나 자녀의 출생일·입양일부터 2년 이내에 재산을 증여하면 기본공제(성인 5천만원)와 별도로 1억원을 추가로 공제받습니다. 혼인 공제와 출산·입양 공제를 합쳐 평생 1억원 한도이며, 2024년 1월 1일 이후 증여분부터 적용됩니다. 부모와 조부모가 각각 1억원씩 받는 것이 아니라 직계존속 전체 합쳐 1억원입니다.</p></div>
+      </details>
+      <details>
+        <summary>증여세 세율은 얼마인가요?</summary>
+        <div class="faq-a"><p>과세표준 1억원 이하 10%, 5억원 이하 20%(누진공제 1천만원), 10억원 이하 30%(6천만원), 30억원 이하 40%(1억 6천만원), 30억원 초과 50%(4억 6천만원)입니다. 산출세액 = 과세표준 × 세율 − 누진공제이며, 과세표준이 50만원 미만이면 과세하지 않습니다. 예를 들어 성인 자녀에게 1억원을 증여하면 공제 5천만원을 뺀 과세표준 5천만원에 10%를 적용해 산출세액 500만원, 기한 내 신고세액공제 3%(15만원)를 빼면 <strong>485만원</strong>입니다.</p></div>
+      </details>
+      <details>
+        <summary>10년 안에 받은 증여는 어떻게 합산되나요?</summary>
+        <div class="faq-a"><p>증여일 전 10년 이내에 동일인(증여자가 직계존속이면 그 배우자 포함)으로부터 받은 증여재산가액 합계가 1천만원 이상이면 이번 증여세 과세가액에 합산합니다. 증여재산공제 한도는 수증자 기준으로 10년간 누적 적용되므로, 예전에 공제를 받은 금액만큼 남은 한도가 줄어듭니다. 부모 각각 5천만원씩 받아도 직계존속 전체 공제 한도 5천만원을 함께 씁니다.</p></div>
+      </details>
+      <details>
+        <summary>증여세 신고 기한과 신고세액공제는 어떻게 되나요?</summary>
+        <div class="faq-a"><p>증여세는 증여일이 속하는 달의 말일부터 3개월 이내에 신고·납부해야 합니다. 기한 내에 신고하면 산출세액의 3%를 신고세액공제로 빼 줍니다. 기한을 넘기면 무신고가산세(납부할 세액의 20%)와 납부지연가산세가 붙을 수 있으니 주의하세요.</p></div>
+      </details>
+      <details>
+        <summary>이 계산기가 반영하지 않는 것은 무엇인가요?</summary>
+        <div class="faq-a"><p>세대생략 할증과세(자녀가 아닌 손주에게 증여하면 산출세액의 30% 할증), 감정평가수수료, 부담부증여 시 인수 채무, 비상장주식·부동산의 시가 평가 차이, 이전 증여세 기납부세액공제, 증여재산에 담보된 채무, 배우자·자녀 외의 공제 등은 반영하지 않은 간편 계산입니다. 이전 증여에 기본공제를 먼저 쓴 것으로 보고 잔여 한도만 공제합니다. 정확한 세액은 국세청 홈택스나 세무사와 확인하세요.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 광고 자리: 본문 아래 — 쿠팡 파트너스 다이나믹 배너 -->
+  <aside class="ad-slot ad-slot--leaderboard" data-ad-slot="leaderboard" aria-label="광고 영역">
+    <div class="coupang-banner">
+      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1069387&template=carousel&trackingCode=AF7334563&subId=&width=680&height=140&tsource=" width="680" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+    </div>
+    <p class="partner-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark logo-mark--sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#16309C"/>
+        <path d="M10 12l4.5 15L20 16l5.5 11L30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 18.5h15M12.5 22.5h15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>월급계산소</span>
+    </div>
+    <nav class="footer-nav" aria-label="계산기 바로가기">
+      <a href="./">연봉 실수령액 계산기</a>
+      <a href="./freelancer.html">프리랜서 3.3% 계산기</a>
+      <a href="./severance.html">퇴직금·실업급여 계산기</a>
+      <a href="./gift-tax.html">증여세 계산기</a>
+      <a href="./allowance.html">주휴·연차수당 계산기</a>
+    </nav>
+    <p class="disclaimer">본 계산 결과는 참고용이며, 실제 급여·세무 신고는 회사 또는 관할 세무서·전문가 확인이 필요합니다.</p>
+    <p class="copyright">© 2026 월급계산소 · 입력한 금액은 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+    <p class="partner-notice partner-notice--footer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
